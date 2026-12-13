@@ -1,0 +1,141 @@
+{
+  "result": "VERIFIED",
+  "full_paper": "VERIFIED",
+  "completed_utc": "2026-12-13T07:04:04.418916+00:00",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "source_modules": 100,
+  "root_module": "LovaszWoodall",
+  "log_sha256": "5fd4d0efc6773fca162007cb5da26001f22247084e576f00a3231ff740560e6e",
+  "audited": {
+    "LW.small_v4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Fan.saturation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.HopOne.Arena.separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.HopOne.Arena.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.Net.lift_channels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.first_best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.Context.multipartite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.Context.Fixed.bipartite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.Context.Picture.opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Multi.Context.Duel.layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.positive_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.remaining_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.structure_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.short_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.endpoint_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.bridge_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.switch48": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.local49": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.main_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.maximal_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.direct_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.kawarabayashi_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.result_verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Paper.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Paper.kawarabayashi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LW.Paper.lovasz_woodall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,1867 @@
+
+\ifdefined\XeTeXversion\else
+  \ifdefined\pdfoutput\pdfoutput=1\fi
+\fi
+
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================
+% Polished template with authblk-style front matter
+% Compatible with both pdfLaTeX and XeLaTeX
+% ============================================================
+
+% -------------------- Encoding, language, fonts --------------------
+\usepackage{iftex}
+\usepackage[T1]{fontenc}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[english]{babel}
+\IfFileExists{mlmodern.sty}{\usepackage{mlmodern}}{\usepackage{lmodern}}
+\ifXeTeX
+  \usepackage[final,protrusion=true]{microtype}
+\else
+  \usepackage[final,protrusion=true,expansion=true]{microtype}
+\fi
+\frenchspacing
+
+% -------------------- Page layout --------------------
+\usepackage[
+  a4paper,
+  top=2.4cm,
+  bottom=2.5cm,
+  left=2.7cm,
+  right=2.7cm,
+  footskip=28pt,
+  marginparwidth=1.75cm
+]{geometry}
+
+\usepackage{setspace}
+\setstretch{1.12}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\emergencystretch=2em
+
+% -------------------- Mathematics --------------------
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{etoolbox}
+\usepackage{bm}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\mathtoolsset{showonlyrefs=false}
+
+% -------------------- Colors, figures and tables --------------------
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,70,150}
+\definecolor{citepurple}{RGB}{82,20,160}
+\definecolor{edgeblue}{RGB}{32,92,158}
+\definecolor{gluered}{RGB}{196,52,45}
+\definecolor{vtxblack}{RGB}{30,30,35}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}{images/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{float}
+% Uncomment if you want strict section barriers for floats:
+% \usepackage[section]{placeins}
+
+% -------------------- TikZ --------------------
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  calc,
+  decorations.markings,
+  decorations.pathreplacing,
+  positioning
+}
+\tikzset{
+  vtx/.style={
+    circle,
+    fill=vtxblack,
+    draw=vtxblack,
+    inner sep=1.9pt
+  },
+  gluevtx/.style={
+    circle,
+    fill=gluered,
+    draw=gluered,
+    inner sep=2.1pt
+  },
+  ed/.style={
+    edgeblue,
+    line width=1.1pt
+  },
+  every picture/.style={
+    line cap=round,
+    line join=round
+  }
+}
+
+% -------------------- Lists --------------------
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=2.2em,
+  itemsep=0.15em,
+  topsep=0.35em
+}
+\setlist[enumerate]{
+  leftmargin=2.2em,
+  itemsep=0.15em,
+  topsep=0.35em
+}
+
+% -------------------- Title and authors --------------------
+\author{} % Anonymous copy unless authors are specified below.
+\usepackage{authblk}
+\renewcommand{\Authfont}{\normalsize\bfseries}
+\renewcommand{\Affilfont}{\scriptsize\normalfont}
+\renewcommand{\Authsep}{\quad\quad\quad\quad}
+\renewcommand{\Authand}{\quad\quad\quad\quad}
+\renewcommand{\Authands}{\quad\quad\quad\quad}
+\setlength{\affilsep}{0.9em}
+
+% -------------------- Section headings --------------------
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection.}
+  {0.65em}
+  {}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection.}
+  {0.65em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\itshape}
+  {\thesubsubsection.}
+  {0.65em}
+  {}
+
+\titlespacing*{\section}
+  {0pt}
+  {2.4ex plus .4ex minus .2ex}
+  {1.1ex}
+
+\titlespacing*{\subsection}
+  {0pt}
+  {1.9ex plus .3ex minus .2ex}
+  {0.8ex}
+
+\titlespacing*{\subsubsection}
+  {0pt}
+  {1.5ex plus .2ex minus .2ex}
+  {0.6ex}
+
+% -------------------- Theorem styles --------------------
+% Use native kernel counter aliases on LaTeX 2026-06-01+ (zero warnings),
+% and fall back to aliascnt on older TeX Live distributions (e.g., arXiv).
+\ifdefined\newcounteralias
+  \newcommand{\sharedthm}[2]{%
+    \newtheorem{#1}[theorem]{#2}%
+  }
+\else
+  \usepackage{aliascnt}
+  \newcommand{\sharedthm}[2]{%
+    \newaliascnt{#1}{theorem}%
+    \newtheorem{#1}[#1]{#2}%
+    \aliascntresetthe{#1}%
+  }
+\fi
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\sharedthm{lemma}{Lemma}
+\sharedthm{question}{Question}
+\sharedthm{proposition}{Proposition}
+\sharedthm{corollary}{Corollary}
+\sharedthm{conjecture}{Conjecture}
+\sharedthm{problem}{Problem}
+\sharedthm{observation}{Observation}
+
+% Claim and Case are numbered separately inside each proof.
+\newcounter{proofgroup}
+
+% The same appearance as the plain theorem style,
+% but indented by one paragraph indentation.
+\newtheoremstyle{indentedplain}
+  {\topsep}       % Space above
+  {\topsep}       % Space below
+  {\itshape}      % Body font
+  {\parindent}    % Indentation
+  {\bfseries}     % Head font
+  {.}             % Punctuation after head
+  {0.5em}         % Space after head
+  {}              % Head specification
+
+\theoremstyle{indentedplain}
+
+\newtheorem{claim}{Claim}[proofgroup]
+\renewcommand{\theclaim}{\arabic{claim}}
+
+\newtheorem{case}{Case}[proofgroup]
+\renewcommand{\thecase}{\arabic{case}}
+
+\AtBeginEnvironment{proof}{\stepcounter{proofgroup}}
+
+\theoremstyle{definition}
+\sharedthm{definition}{Definition}
+\sharedthm{example}{Example}
+
+\theoremstyle{remark}
+\sharedthm{remark}{Remark}
+\sharedthm{fact}{Fact}
+
+\renewcommand{\qedsymbol}{\rule{4pt}{7pt}}
+
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \bfseries\upshape
+    #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+
+% Robust subproof environment: supports \qedhere without stepping proofgroup
+\newenvironment{subproof}[1][Proof of the claim]{\par
+  \pushQED{\qed}%
+  \renewcommand{\qedsymbol}{$\Box$}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \bfseries\upshape
+    #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\pagestyle{plain}
+
+% -------------------- Bibliography and hyperlinks --------------------
+\ifXeTeX\PassOptionsToPackage{xetex}{hyperref}\fi
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citepurple,
+  urlcolor=linkblue,
+  bookmarksnumbered=true,
+  bookmarksopen=true
+]{hyperref}
+
+\urlstyle{same}
+
+\providecommand*{\theHclaim}{}
+\renewcommand*{\theHclaim}{\arabic{proofgroup}.\arabic{claim}}
+
+\providecommand*{\theHcase}{}
+\renewcommand*{\theHcase}{\arabic{proofgroup}.\arabic{case}}
+
+% Include the section number in the PDF destinations of theorem aliases.
+\providecommand*{\theHlemma}{}
+\renewcommand*{\theHlemma}{\theHtheorem}
+\providecommand*{\theHquestion}{}
+\renewcommand*{\theHquestion}{\theHtheorem}
+\providecommand*{\theHproposition}{}
+\renewcommand*{\theHproposition}{\theHtheorem}
+\providecommand*{\theHcorollary}{}
+\renewcommand*{\theHcorollary}{\theHtheorem}
+\providecommand*{\theHconjecture}{}
+\renewcommand*{\theHconjecture}{\theHtheorem}
+\providecommand*{\theHproblem}{}
+\renewcommand*{\theHproblem}{\theHtheorem}
+\providecommand*{\theHobservation}{}
+\renewcommand*{\theHobservation}{\theHtheorem}
+\providecommand*{\theHdefinition}{}
+\renewcommand*{\theHdefinition}{\theHtheorem}
+\providecommand*{\theHexample}{}
+\renewcommand*{\theHexample}{\theHtheorem}
+\providecommand*{\theHremark}{}
+\renewcommand*{\theHremark}{\theHtheorem}
+\providecommand*{\theHfact}{}
+\renewcommand*{\theHfact}{\theHtheorem}
+
+\usepackage{bookmark}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{problem}{Problem}{Problems}
+\crefname{observation}{Observation}{Observations}
+\crefname{claim}{Claim}{Claims}
+\crefname{case}{Case}{Cases}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}
+\crefname{question}{Question}{Questions}
+\crefname{fact}{Fact}{Facts}
+\crefname{equation}{equation}{equations}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\Crefname{equation}{Equation}{Equations}
+
+% -------------------- Title information --------------------
+\title{\bfseries\boldmath
+A cycle through a matching in a highly connected graph
+}
+
+\author[1]{Chengli Li\thanks{Email: lichengli0130@126.com.}}
+\author[2]{Feng Liu\thanks{Email: liufeng0609@126.com.}}
+\author[3]{Bo Ning\thanks{Email: bo.ning@nankai.edu.cn~(Corresponding author).}}
+
+\affil[1]{School of Mathematical Sciences, South China Normal University, Guangzhou 510631, China}
+
+\affil[2]{School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai 200240, China}
+\affil[3]{College of Computer Science, Nankai University, Tianjin 300350, China}
+
+\date{}
+
+% Optional review mode:
+% \usepackage[switch]{lineno}
+% \linenumbers
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.0em}
+
+\begin{abstract}
+More than fifty years ago, Lov\'asz and Woodall independently conjectured
+that for every $k\geq 1$, if $G$ is a $k$-connected graph and $M$ is a
+matching of size $k$ in $G$ such that $k$ is even or $G-M$ is connected,
+then $G$ contains a cycle through all edges of $M$. In this paper, we
+prove this conjecture.
+
+\medskip
+
+\noindent\textbf{Keywords.}
+Matching; cycle; vertex connectivity; Lov\'asz--Woodall conjecture.
+
+\smallskip
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+05C40, 05C70.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+All graphs considered in this paper are finite and simple unless otherwise
+specified. We follow standard graph-theoretic terminology and notation
+(see~\cite{Bondy2008,West1996}). For a positive integer $k$, let
+$[k]=\{1,\ldots,k\}$. For a graph $G$, denote its vertex set by $V(G)$,
+its edge set by $E(G)$, its independence number by $\alpha(G)$, and the
+degree of $v\in V(G)$ by $d_G(v)$. A graph $G$ is \emph{$k$-connected} if
+$|V(G)|\geq k+1$ and deleting fewer than $k$ vertices always leaves a
+connected graph. A \emph{matching} is a set of pairwise independent edges,
+and a \emph{Hamilton cycle} is a cycle containing all vertices of $G$. For
+$F\subseteq E(G)$, let $G-F$ be the graph obtained from $G$ by deleting
+the edges in $F$. For an edge $e$, write $V(e)$ for its set of endpoints,
+and for $F\subseteq E(G)$, let $V(F)=\bigcup_{e\in F}V(e)$.
+
+Finding a cycle containing prescribed vertices or edges in a highly
+connected graph is a well-studied problem. For surveys of related results
+on cycles, see Gould~\cite{G} and Li~\cite{Li13}.
+A classical result in this direction is due to Dirac~\cite{D}, who proved
+that for every integer $k\geq 2$, any $k$ vertices of a $k$-connected
+graph lie on a common cycle. Bondy and Lov\'asz~\cite{BL} studied the cycle space generated by cycles
+through specified vertices in $k$-connected graphs, and Holton, McKay,
+Plummer, and Thomassen~\cite{HMPT} proved that every $3$-connected cubic
+graph contains a cycle through any nine given vertices. Combining
+connectivity with degree conditions, several authors also studied the
+length of cycles through specified vertices. Locke~\cite{Locke} proved that
+every $2$-connected graph on $n$ vertices with minimum degree at least $d$
+contains a cycle of length at least $\min\{n,2d\}$ through any two given
+vertices, and Egawa, Glas, and Locke~\cite{EGL} extended this result to any
+$k$ given vertices in a $k$-connected graph ($k\geq 2$) on $n$ vertices
+with minimum degree at least $d$. Under average degree conditions, Li,
+Ning, and Zhang~\cite{LNZ} proved that every $k$-connected graph
+($k\geq 2$) with $n$ vertices and $m$ edges contains a cycle of length at
+least $2m/(n-1)$ through any $k-1$ given vertices.
+
+It is natural to ask whether every matching $M$ of size $k$ in a
+$k$-connected graph $G$ is contained in a cycle. However, if $k$ is
+odd and $M$ is an edge cut of $G$, then no cycle can contain $M$,
+since every cycle meets $M$ in an even number of edges. Lov\'asz~\cite{L} and Woodall~\cite{W77}
+independently conjectured that this is the only obstruction.
+
+\begin{conjecture}[Lov\'asz~\cite{L}, Woodall~\cite{W77}]
+\label{conj:LW}
+Let $G$ be a $k$-connected graph, where $k\geq 1$, and let $M$ be a
+matching of size $k$ in $G$. If $k$ is even or $G-M$ is connected, then
+$G$ contains a cycle containing all edges of $M$.
+\end{conjecture}
+
+Berge~\cite{Be} conjectured that every $k$-connected graph $G$ on at least
+three vertices contains a Hamilton cycle through any linear forest (a
+disjoint union of paths) with at most $k-\alpha(G)$ edges.
+Woodall~\cite{W77} observed that this conjecture follows from the weaker
+statement that every $(k+1)$-connected graph contains a cycle through any
+$k$ independent edges. Higher connectivity avoids the edge-cut obstruction. Woodall~\cite{W77}
+proved the existence of such a cycle for $(2k-2)$-connected graphs
+($k\geq 2$), Thomassen~\cite{T} improved the connectivity bound to
+$(3k-1)/2$, and H\"aggkvist and Thomassen~\cite{HT} proved it whenever any
+two vertices incident with $M$ are joined by $k+1$ internally disjoint
+paths, confirming both Woodall's weaker conjecture and Berge's conjecture.
+If the cyclic order and directions of the $k$ edges are also prescribed,
+then higher connectivity is required. A graph on at least $2k$ vertices is
+\emph{$k$-linked} if for any $2k$ distinct vertices
+$s_1,\ldots,s_k,t_1,\ldots,t_k$, there exist pairwise vertex-disjoint
+paths joining $s_i$ and $t_i$ for each $i\in [k]$. Bollob\'as and
+Thomason~\cite{BT} proved that every $22k$-connected graph is $k$-linked,
+and Thomas and Wollan~\cite{TW} improved this bound to $10k$-connected.
+
+For exact $k$-connectivity, Conjecture~\ref{conj:LW} was known for
+$k\leq 5$: $k=1$ characterizes nonbridges, $k=2$ follows from Menger's
+theorem, $k=3$ was posed by Lov\'asz as an exercise, $k=4$ was proved
+independently by P.~L.~Erd\H{o}s and Gy\H{o}ri~\cite{EG} and by
+Lomonosov~\cite{Lom}, and $k=5$ was proved by Sanders~\cite{S}. Since
+planar graphs are at most $5$-connected, this settles
+Conjecture~\ref{conj:LW} for all planar graphs. Recently, Li, Wang, and
+Yang~\cite{LWY} proved that if $G$ is a $k$-connected claw-free graph
+(containing no induced $K_{1,3}$) with $k$ even and $M$ is a matching of
+size $k$ containing an edge not in any triangle, then $G$ has a cycle
+through $M$. Under the exact hypotheses of Conjecture~\ref{conj:LW},
+Kawarabayashi~\cite{K} proved that two disjoint cycles always
+suffice.
+
+\begin{theorem}[Kawarabayashi~\cite{K}]
+\label{thm:kawa}
+Let $G$ be a $k$-connected graph, where $k\geq 1$, and let $M$ be a
+matching of size $k$ in $G$. If $k$ is even or $G-M$ is connected, then
+$M$ is covered by one cycle or by two vertex-disjoint cycles of $G$.
+\end{theorem}
+
+Several related results on cycles through prescribed edges or matchings
+are also known. Allowing repeated vertices, Knappe and Pitz~\cite{KP}
+proved that a connected graph has a closed trail through any set of at
+most $k$ prescribed edges if and only if it has no odd edge cut of size at
+most $k$. Recent work has also examined cycles of prescribed sign through two
+edges in signed graphs~\cite{DN} and Erd\H{o}s--P\'osa-type hitting and
+packing properties for cycles through specified elements~\cite{BGGJR}.
+Under Ore-type conditions, Berman~\cite{Berman} confirmed H\"aggkvist's
+conjecture that every matching lies in a cycle if $d_G(x)+d_G(y)\geq n+1$
+for all nonadjacent $x,y$ in an $n$-vertex graph ($n\geq 3$). Recently, Li
+and Yang~\cite{LY} proved that every
+$2$-connected $k$-regular graph on at most $2k-2$ vertices has a Hamilton
+cycle through any two independent edges, and Zhang, Li, and Lou~\cite{Z}
+studied alternating Hamilton paths and cycles with respect to a matching,
+whose edge-exchange idea motivates Subsection~\ref{sec:exchange}.
+Algorithmically, finding cycles through specified elements was studied by
+Kawarabayashi~\cite{K08}, Bj\"orklund, Husfeldt, and Taslaman~\cite{BHT},
+and Wahlstr\"om~\cite{Wah}.
+
+Given a matching $M$ in a graph $G$, a cycle $C$ of $G$ is called
+\emph{good} if every edge $e\in M$ satisfies either $e\in E(C)$ or
+$V(e)\cap V(C)=\emptyset$. We prove the following theorem.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a $k$-connected graph with $k\geq 3$, and let $M$ be a matching
+of size $k$ in $G$. Suppose that $G$ contains a good cycle using at least
+$k/2$ edges of $M$. If $k$ is even or $G-M$ is connected, then $G$
+contains a cycle containing all edges of $M$.
+\end{theorem}
+
+Together with elementary arguments for $k\leq 2$, Theorem~\ref{thm:kawa}
+and Theorem~\ref{thm:main} confirm Conjecture~\ref{conj:LW} in full.
+
+\begin{corollary}\label{cor:LW}
+Let $G$ be a $k$-connected graph, where $k\geq 1$, and let $M$ be a
+matching of size $k$ in $G$. If $k$ is even or $G-M$ is connected, then
+$G$ contains a cycle containing all edges of $M$.
+\end{corollary}
+
+\begin{proof}
+For $k=1$, $G-M$ is connected, so the unique edge of $M$ is not a bridge
+and therefore lies on a cycle of $G$. For $k=2$, subdividing both edges of
+$M$ produces a $2$-connected graph, in which the two subdivision vertices
+lie on a common cycle. Replacing each path of length two through a
+subdivision vertex by the original edge gives a cycle of $G$ containing
+$M$. For $k\geq 3$, Theorem~\ref{thm:kawa} covers $M$ by one cycle or by
+two vertex-disjoint cycles of $G$. In the former case we are done. In the
+latter case, both cycles are good. At least one of them contains at least
+$k/2$ edges of $M$, so Theorem~\ref{thm:main} gives a cycle of $G$
+containing all edges of $M$.
+This completes the proof of Corollary~\ref{cor:LW}.
+\end{proof}
+
+The paper is organized as follows. Section~\ref{sec:sketch} outlines the
+proof of Theorem~\ref{thm:main}. Section~\ref{sec:prelim} establishes the
+preliminary lemmas, and Section~\ref{sec:proof} presents the proof of
+Theorem~\ref{thm:main}.
+
+\section{Sketch of the proof}
+\label{sec:sketch}
+
+We argue by contradiction. Fix $k\geq 3$ and choose an edge-maximal
+counterexample $G$ to Theorem~\ref{thm:main} with matching $M$ of size $k$
+on a fixed vertex set. Then for every nonedge $xy\notin E(G)$, $G+xy$
+contains a cycle through $M$, and every such cycle contains $xy$.
+
+In Section~\ref{sec:prelim}, we establish several preliminary results.
+First, we prove a saturation lemma (Lemma~\ref{lem:sat}), which shows that
+every nonempty set $X\subseteq V(G)\setminus V(M)$ with $|N(X)|=k$ is a
+clique complete to $N(X)$. Otherwise, for a nonedge $xy$ between $x\in X$
+and $(X\cup N(X))\setminus\{x\}$, we take a cycle $C_0$ through $M$ in
+$G+xy$ and a $k$-fan $H$ in $G$ from $x$ to $N(X)$. By choosing a path $P$
+in $G$ from $x$ that contains every nontrivial component of $C_0-X$ as a
+subpath, ends at an endpoint of one of them, and minimizes
+$|E(P)\setminus E(H)|$, a single path rotation yields a contradiction.
+Second, let $C$ be a good cycle maximizing $q=|E(C)\cap M|$, and let
+$p=k-q\geq 1$. We call the $q$ components of $C-M$ segments of $C$, and let
+$Z=V(M)\setminus V(C)$, so $|Z|=2p$. We construct a $k$-connected auxiliary
+graph $G_1$ on $V_0=V(C)\cup Z$ from $G[V_0]$ by turning the neighborhood
+of each component of $G-V_0$ into a clique. Using a generalized hopping
+lemma (Lemma~\ref{lem:hop}) and the $k$-connectivity of $G_1$, we prove a
+two-cut lemma (Lemma~\ref{lem:cuts}), followed by an endpoint adjustment
+observation (Observation~\ref{obs:adjust}).
+
+In Subsections~\ref{sec:reduce}--\ref{sec:noshare}, we prove $p=1$ and
+determine the structure around a single omitted edge. Define an auxiliary
+graph $G_2$ on $Z$ by joining two vertices whenever they are connected by
+an alternating path in $G_1[Z]$ with respect to $M\setminus E(C)$ whose end
+edges belong to $M\setminus E(C)$. By Lemma~\ref{lem:cuts} and rerouting
+through outside components (Observation~\ref{obs:reroute}), $G_2$ is
+complete multipartite (Lemma~\ref{lem:multi}). Double counting with
+$k$-connectivity implies that $G_2$ has two parts of size $p$ and
+$G_1[Z]=G[Z]$ is bipartite (Lemma~\ref{lem:twoclass}). Applying
+Lemma~\ref{lem:sat} and Observation~\ref{obs:adjust} to adjust both
+endpoints of a subpath of $C$ then forces $p=1$ (Lemma~\ref{lem:p1}). It
+follows that $q=k-1$, so some good cycle omits only one edge $e=ab\in M$.
+Applying Lemma~\ref{lem:hop} to the block $H_0$ containing $e$ in its
+component of $G-C$ describes the attachments of $H_0$ on $C$
+(Lemma~\ref{lem:profile}), and comparing a shortest good cycle omitting $e$
+with an exchanged good cycle along unchanged segments shows that
+$N(a)\cap N(b)=\emptyset$ (Lemma~\ref{lem:noshare}). Consequently, for
+every good cycle $C$ omitting only $e=ab$, $e$ is a bridge of $G-C$, every
+segment of $C$ contains at least two neighbors of $a$ or of $b$ but not
+both, and the two types of segments appear in equal positive numbers
+(Corollary~\ref{cor:bridge}). This implies that $q=k-1$ is even, so $k$ is
+odd and $G-M$ is connected.
+
+Finally, in Subsections~\ref{sec:exchange} and~\ref{sec:final}, let
+$\mathcal C$ be the family of shortest good cycles omitting one edge of
+$M$. For $C\in\mathcal C$ omitting $e=ab$, we color vertices on
+$a$-segments with $a$ and vertices on $b$-segments with $b$. Every
+bicolored edge $f\in E(C)\cap M$, whose endpoints have different colors,
+can be replaced by $e$ to obtain a cycle $C_f\in\mathcal C$ omitting $f$
+(Lemma~\ref{lem:switch}). Choose $C\in\mathcal C$ maximizing the number of
+bicolored edges. Since $G-M$ is connected, a shortest path in $G-M$ between
+the two color classes on $C$ avoids the component of $G-C$ containing $e$
+and has nonconsecutive endpoints on $C$. Such a path either yields a cycle
+through $M$ directly or can be used to construct two vertex-disjoint
+cycles $C_1$ and $C_2$ covering $M$. Splicing $C_1$ and $C_2$ across two
+bicolored edges by Lemma~\ref{lem:local} yields a single cycle through $M$,
+a contradiction.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Notation and saturation}
+\label{sec:sat}
+
+For $X\subseteq V(G)$, let $N_G(X)$ denote the set of vertices in
+$V(G)\setminus X$ that have a neighbor in $X$. When the underlying graph is
+clear, we write $N(X)$ for $N_G(X)$, and for a subgraph $H$ of $G$ we write
+$G-H$ and $N(H)$ for $G-V(H)$ and $N(V(H))$, respectively. Two disjoint
+subsets of $V(G)$ are \emph{complete} to each other if every vertex of one
+is adjacent to every vertex of the other. For a path $P$ and $x,y\in V(P)$,
+let $P[x,y]$ denote the subpath of $P$ between $x$ and $y$, and let
+$\overleftarrow P$ denote the reverse of an oriented path $P$. For an
+oriented cycle $C$ and $x,y\in V(C)$, let $C[x,y]$ denote the subpath of
+$C$ from $x$ to $y$ following the orientation of $C$, with $C[x,x]=x$.
+
+Suppose for a contradiction that Theorem~\ref{thm:main} fails. Fix
+$k\geq 3$ and choose a counterexample $G$ with matching $M$ maximizing
+$|E(G)|$ on a fixed vertex set. Since adding any nonedge $xy\notin E(G)$
+preserves all hypotheses of Theorem~\ref{thm:main}, $G+xy$ contains a cycle
+through $M$, and every such cycle must contain $xy$.
+
+\begin{lemma}\label{lem:sat}
+If $\emptyset\ne X\subseteq V(G)\setminus V(M)$ and $|N(X)|=k$, then
+$X$ is a clique complete to $N(X)$.
+\end{lemma}
+
+\begin{proof}
+Let $R=N(X)$. Suppose for a contradiction that $xy\notin E(G)$ for some
+$x\in X$ and $y\in (X\cup R)\setminus\{x\}$. Then $G+xy$ contains a cycle
+$C_0$ through $M$, and $xy\in E(C_0)$. Since $X\cap V(M)=\emptyset$ and
+$x\in X\cap V(C_0)$, the nontrivial components of $C_0-X$ are pairwise
+vertex-disjoint paths covering $M$. Denote their collection by
+$\mathcal P_0$. Since $N_{G+xy}(X)=R$, all endpoints of the paths in
+$\mathcal P_0$ belong to $R$.
+
+Since $G$ is $k$-connected, $x\notin R$, and $|R|=k$, Menger's theorem
+gives a $k$-fan $H$ in $G$ from $x$ to $R$, consisting of paths $P_r$ from
+$x$ to $r\in R$ that share only $x$. Since $N_G(X)=R$, we have
+$V(P_r)\setminus\{r\}\subseteq X$ for every $r\in R$. Among all paths in
+$G$ starting at $x$ that contain every path in $\mathcal P_0$ as a subpath
+and end at an endpoint of some path in $\mathcal P_0$, choose a path $P$
+minimizing $|E(P)\setminus E(H)|$. Such a path exists, since following
+$C_0-xy$ from $x$ and stopping at the last vertex in
+$\bigcup_{P'\in\mathcal P_0}V(P')$ gives a valid path.
+
+Let $r\in R$ be the other endpoint of $P$, and let $v$ be the last vertex
+on $P_r$ before $r$ that lies on $P$. If $v=x$, then $P\cup P_r$ is a cycle
+in $G$ through $M$, a contradiction. Thus $v\in X\setminus\{x\}$. Orient
+$P$ from $x$ to $r$, and let $s$ be the first vertex after $v$ on $P$ that
+belongs to a path in $\mathcal P_0$. Since every path in $\mathcal P_0$
+appears intact on $P$, $s$ is an endpoint of one of them and $s\ne r$. Set
+\[
+ P'=P[x,v]\cup P_r[v,r]\cup\overleftarrow{P[s,r]}.
+\]
+Then $P'$ is also a candidate path. Moreover,
+$E(P')\setminus E(P)\subseteq E(H)$, while $P[v,s]$ is removed from $P$.
+Since $v\in V(P_r)\setminus\{x,r\}$ and $s\in R\setminus\{r\}$ lie in
+different components of $H-x$, $P[v,s]$ contains at least one edge outside
+$E(H)$. It follows that $|E(P')\setminus E(H)|<|E(P)\setminus E(H)|$,
+contradicting the choice of $P$. This completes the proof of
+Lemma~\ref{lem:sat}.
+\end{proof}
+
+\subsection{Paths outside a good cycle}
+\label{sec:hopping}
+
+Let $q$ be the maximum of $|E(C)\cap M|$ over all good cycles $C$ of $G$,
+and let $p=k-q$. Since $k\geq 3$ and $G$ contains a good cycle using at
+least $k/2$ edges of $M$, we have $2q\geq k$, $q\geq 2$, and $p\geq 1$. Fix
+an oriented good cycle $C$ with $|E(C)\cap M|=q$. The $q$ components of
+$C-M$ are called the \emph{segments} of $C$. Each segment is a path of
+order at least two with endpoints in $V(M)$ and internal vertices outside
+$V(M)$, ordered according to the orientation of $C$.
+
+Let $Z=V(M)\setminus V(C)$, $V_0=V(C)\cup Z$, and $M_0=M\setminus E(C)$.
+Then $|Z|=2p$ and $M_0$ is a perfect matching on $Z$. Call the components
+of $G-V_0$ \emph{outside components}. A \emph{$V_0$-path} is a path in
+$G-M$ with distinct endpoints in $V_0$ and all internal vertices outside
+$V_0$. Every $V_0$-path is either a single edge or has all its internal
+vertices in one outside component, which we say the path uses.
+
+Let $G_1$ be the graph on $V_0$ obtained from $G[V_0]$ by turning $N_G(H)$
+into a clique for every outside component $H$. Equivalently, two distinct
+vertices of $V_0$ are adjacent in $G_1$ if and only if they are joined by
+an edge of $M$ or by a $V_0$-path. Note that $G_1$ is $k$-connected.
+Indeed, if $W\subseteq V_0$ and $|W|<k$, then any two vertices of
+$V_0\setminus W$ are joined by a path in $G-W$, and restricting this path
+to $V_0$ yields a path between them in $G_1-W$.
+
+An \emph{alternating path} in $G_1[Z]$ is a path whose edges alternate
+between $M_0$ and $E(G_1[Z])\setminus M_0$, with both end edges in $M_0$ (a
+single edge of $M_0$ is allowed). For $v\in Z$, its \emph{mate} is the
+vertex matched to $v$ by $M_0$. Let $S$ and $T$ be disjoint nonempty
+subsets of $Z$ such that $S\cup T$ is a union of pairs matched by $M_0$,
+and let $M_1$ be the set of edges of $M_0$ outside $S\cup T$.
+
+\begin{observation}\label{obs:lift}
+Suppose that every $s\in S$ and $t\in T$ are joined by an alternating path
+in $G_1[S\cup T]$. Let $x,y\in V_0\setminus(S\cup T)$ be distinct vertices
+joined to $S$ and $T$, respectively, by $V_0$-paths that do not use a
+common outside component. Then there is an $(x,y)$-path in $G$ whose
+internal vertices in $V_0$ consist of one or more pairs of $S\cup T$
+matched by $M_0$, with the corresponding edges of $M_0$ on the path, and
+all whose other internal vertices lie in outside components adjacent to
+$S\cup T$.
+\end{observation}
+
+\begin{proof}
+Join the two given $V_0$-paths by an alternating path in $G_1[S\cup T]$
+between their endpoints in $S$ and $T$, and replace each nonmatching edge
+of this alternating path by a $V_0$-path. If an outside component $H$ is
+used more than once, replace the subwalk from the start of the first
+$V_0$-path using $H$ to the end of the last $V_0$-path using $H$ by a
+single $V_0$-path through $H$. After this replacement, the walk still
+alternates between $V_0$-paths and edges of $M_0$, and the outside
+components (if any) used at $x$ and $y$ remain distinct. Thus no
+replacement produces a single $V_0$-path directly from $x$ to $y$.
+Repeating this operation yields the desired $(x,y)$-path in $G$.
+\end{proof}
+
+We will apply the following consequence twice. For $U\subseteq V_0$, let
+$L_C(U)$ denote the union of the vertex sets of all outside components
+adjacent to $U$.
+
+\begin{observation}\label{obs:reroute}
+Under the alternating path hypothesis of Observation~\ref{obs:lift},
+suppose that two distinct vertices of a segment of $C$ are joined to $S$
+and $T$, respectively, by $V_0$-paths. Then there is a good cycle $C'$ with
+$E(C')\cap M=E(C)\cap M$ such that $L_{C'}(S)\subsetneq L_C(S)$ and
+$L_{C'}(S\cup T)\subsetneq L_C(S\cup T)$. Moreover, every component of
+$G-(V(C')\cup Z)$ adjacent to $S\cup T$ is contained in a component of
+$G-V_0$ adjacent to $S\cup T$.
+\end{observation}
+
+\begin{proof}
+The two given $V_0$-paths must use a common outside component $H$.
+Otherwise, Observation~\ref{obs:lift} gives a path between their endpoints
+on the segment containing at least one edge of $M_0$, and replacing the
+subpath between them on the segment yields a good cycle with more than $q$
+edges of $M$, a contradiction. Hence both endpoints on the segment are
+joined through $H$ to both $S$ and $T$. It follows that every $V_0$-path
+from $S\cup T$ to this segment must use $H$, since otherwise we can pair it
+with a $V_0$-path through $H$ from the other set to a distinct vertex on
+the segment, again contradicting the maximality of $q$.
+
+Choose two consecutive vertices of $N_G(H)$ along this segment, and replace
+the subpath of $C$ between them by a path between them whose internal
+vertices all lie in $H$, using at least one vertex of $H$. Let $C'$ be the
+resulting good cycle, so $E(C')\cap M=E(C)\cap M$. Since the vertices
+removed from $C$ have no neighbor in $S\cup T$ or in $L_C(S\cup T)$, no
+outside component adjacent to $S\cup T$ gains vertices or merges with
+another component. Since $H$ is adjacent to $S$ and loses at least one
+vertex, we obtain $L_{C'}(S)\subsetneq L_C(S)$ and
+$L_{C'}(S\cup T)\subsetneq L_C(S\cup T)$.
+\end{proof}
+
+\subsection{A generalized hopping lemma and two cuts}
+\label{sec:twocut}
+
+To treat both multiple omitted edges of $M$ and a single omitted edge in a
+unified way, we formulate a generalized version of Woodall's hopping
+lemma~\cite{W73,W77} (see also Fan~\cite{Fan85} for the classical hopping
+lemma on longest cycles).
+
+For the following construction and Lemma~\ref{lem:hop}, let $G$ be any
+graph with a matching $M$. Let $C$ be an oriented good cycle of $G$ using
+at least one edge of $M$. As before, the segments of $C$ are the
+components of $C-M$. Let
+$M_1\subseteq M\setminus E(C)$ be a set of matching edges outside $C$. Let
+$\mathcal P$ consist of the segments of $C$ and the edges of $M_1$, each
+regarded as a path, and set $V(\mathcal P)=V(C)\cup V(M_1)$. Let
+$W\subseteq V(G)\setminus V(\mathcal P)$ and $U_0=V(\mathcal P)\cup W$. A
+\emph{$U_0$-path} is a path in $G-M$ with distinct endpoints in $U_0$ and
+all internal vertices outside $U_0$, so its internal vertices, if any, lie
+in a single component of $G-U_0$, which we say the path uses.
+
+Given two initial sets $A_0,B_0\subseteq V(\mathcal P)$, define nested
+sequences $(A_i)_{i\geq 0}$ and $(A_i^\circ)_{i\geq 0}$ recursively as
+follows. On each segment $P_1$ of $C$ with $|V(P_1)\cap A_i|\geq 2$, let
+$I_A(P_1,i)$ be the subpath of $P_1$ between the first and last vertices of
+$V(P_1)\cap A_i$. Let $A_i^\circ$ consist of all internal vertices of these
+subpaths $I_A(P_1,i)$ together with both endpoints of each edge of $M_1$
+having both endpoints in $A_i$. Let $A_{i+1}$ consist of $A_i$ together
+with all vertices of $V(\mathcal P)$ joined to $A_i^\circ$ by a $U_0$-path.
+Define $(B_i)_{i\geq 0}$, $(B_i^\circ)_{i\geq 0}$, and $I_B(P_1,i)$
+similarly from $B_0$. Set $A_{-1}=B_{-1}=A_{-1}^\circ=B_{-1}^\circ=\emptyset$,
+and write $A^*=\bigcup_{i\geq 0} A_i$, $A^\circ=\bigcup_{i\geq 0} A_i^\circ$,
+$B^*=\bigcup_{i\geq 0} B_i$, and $B^\circ=\bigcup_{i\geq 0} B_i^\circ$. For
+$x\in A^*$ and $y\in B^*$, let $\ell_A(x)=\min\{i:x\in A_i\}$ and
+$\ell_B(y)=\min\{i:y\in B_i\}$.
+
+\begin{lemma}[Generalized Hopping Lemma]\label{lem:hop}
+With the notation above, let $\mathcal H$ be a collection of components of
+$G-U_0$ such that
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $A_0\cap V(M_1)=\emptyset$, and no segment of $C$ contains distinct
+vertices in $A_0$ and $B_0$,
+\item every $H\in\mathcal H$ satisfies either
+$N_G(H)\cap V(\mathcal P)\subseteq A_0$ or
+$N_G(H)\cap V(\mathcal P)\subseteq B_0$,
+\item $G-W$ contains no path $P$ between a vertex $x_0\in A_0$ and a vertex
+$y_0\in B_0$ with $\{x_0,y_0\}\not\subseteq A_0\cap B_0$ such that $P$ is
+disjoint from every component in $\mathcal H$, contains $E(C)\cap M$, and
+contains every edge of $M_1$ meeting $P$.
+\end{enumerate}
+Then the following statements hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item no $P_1\in\mathcal P$ contains distinct vertices in $A^*$ and $B^*$,
+\item if $xz\in M_1$ satisfies $x\in A^*$ and $z\notin A^*\cup B^*$, then no
+$U_0$-path joins $z$ to a vertex $w$ on another $P_1\in\mathcal P$ containing
+a vertex of $B^*$ distinct from $w$, and the same holds with $A^*$ and
+$B^*$ interchanged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First delete all edges of $M\setminus(E(C)\cup M_1)$ from both $G$ and
+$M$, replacing each member of $\mathcal H$ by the components into which
+it splits. This leaves $G-M$, the segments, the hopping sets and the
+union of the forbidden vertex sets unchanged. Each new component inherits
+(2), and deleting edges preserves (3). Thus we may assume that
+$V(M)\subseteq U_0$. In particular, any two distinct vertices of
+$V(\mathcal P)$ with neighbors in the same component of $G-U_0$ are
+joined by a $U_0$-path through that component.
+
+Suppose for a contradiction that (i) or (ii) fails. In (i), let $x\in A^*$
+and $y\in B^*$ be distinct vertices of $P_1$. In (ii), take $x\in A^*$ and
+$y\in (V(P_1)\setminus\{w\})\cap B^*$, or interchange $A^*$ and $B^*$ when
+$x\in B^*$. Call the two chosen vertices the $A$-end and the $B$-end
+according to their roles, and choose a failure of either kind minimizing
+$i+j$, where $i$ is the $\ell_A$-level of the $A$-end and $j$ is the
+$\ell_B$-level of the $B$-end. Since no smaller failure of (i) exists, for
+every $P_2\in\mathcal P$,
+\begin{equation}\label{eq:separation}
+ |V(P_2)\cap A_{i-1}|\geq 2 \ \Longrightarrow\ V(P_2)\cap B_j=\emptyset,
+\end{equation}
+and the symmetric implication holds with $A,i$ and $B,j$ interchanged.
+
+We construct a path $P$ in $G-W$ between the two ends, possibly keeping $C$
+as a separate cycle. In (i), if $P_1$ is a segment of $C$, let $P$ be the
+$(x,y)$-path on $C$ complementary to $P_1[x,y]$, while if $P_1\in M_1$, let
+$P=P_1$ and keep $C$ separate. In (ii), start with $xz$ and a $U_0$-path
+from $z$ to $w$, and then continue from $w$ to $y$ in the same way as in
+(i).
+
+At each step, the current ends have levels $r\leq i$ on the $A$-side and
+$s\leq j$ on the $B$-side. We maintain the following three properties:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $P$ and the separate cycle, if present, are vertex-disjoint subgraphs
+of $G-W$ that together contain $E(C)\cap M$, and every edge of $M_1$
+meeting $P$ belongs to $P$,
+\item every defined $I_A(P_2,r-1)$ appears intact in $P$ or the separate
+cycle in either direction, every edge of $M_1$ with both endpoints in
+$A_{r-1}$ is unused, and the analogous conditions hold for $B_{s-1}$,
+\item no component of $G-U_0$ meeting $P$ belongs to $\mathcal H$ or is
+adjacent to $A_{r-1}^\circ\cup B_{s-1}^\circ$.
+\end{enumerate}
+These properties hold initially. Indeed, in (i), each of $A_{i-1}$ and
+$B_{j-1}$ meets $P_1$ in at most one vertex by the minimality of $i+j$. In
+(ii), the same holds on $xz$ since $z\notin A^*\cup B^*$. Moreover, on
+$P_1$, two vertices of lower level on the side of $x$ would yield a smaller
+failure of (i) together with $y$, while two vertices of lower level on the
+side of $y$ would yield a smaller failure of (ii) by replacing $y$ with one
+of them distinct from $w$. Finally, any component $H$ of $G-U_0$ used
+between $z$ and $w$ in (ii) satisfies $H\notin\mathcal H$ by (2) and has no
+neighbor in $A_{i-1}^\circ\cup B_{j-1}^\circ$, since otherwise
+$z\in A^*\cup B^*$.
+
+Suppose $r>0$, and let $u$ be the current $A$-end (if $r=0$ and $s>0$, we
+proceed symmetrically on the $B$-side). Since $\ell_A(u)=r$, there is a
+$U_0$-path $P_0$ from $u$ to some vertex $v\in A_{r-1}^\circ$. Let
+$P_2\in\mathcal P$ be the member containing $v$. By (b), either
+$P_2=vv'\in M_1$ is an unused edge with both endpoints in $A_{r-1}$, or
+$P_2$ is a segment of $C$ and $v$ is an internal vertex of an intact
+subpath $P_3=I_A(P_2,r-1)$. In the latter case, $u\notin V(P_3)$ since $u$
+is an endpoint of $P$ and both endpoints of $P_3$ have level less than $r$.
+This implies that $P_0$ is not an edge already in use, and (c) ensures that
+the internal vertices of $P_0$ avoid $W$, $P$, and the separate cycle.
+
+If $P_2=vv'\in M_1$, we extend $P$ at $u$ by $P_0\cup vv'$, so that the new
+$A$-end is $v'$. Otherwise, orient $P$ starting from $u$, or orient the
+separate cycle in either direction if it contains $P_3$. Choose a vertex
+$v'\in V(P_3)\cap A^*$ strictly before $v$ on $P_3$ minimizing
+$\ell_A(v')$. Such a vertex $v'$ exists since the first vertex of $P_3$
+belongs to $A_{r-1}$. Delete the edges and internal vertices of $P_3[v',v]$
+and add $P_0$. If $P_3\subseteq P$, this is a path rotation, and if $P_3$
+lies on the separate cycle, this merges the separate cycle with $P$. In
+both cases, we obtain a path in $G-W$ whose new $A$-end is $v'$ and whose
+$B$-end is unchanged.
+
+Let $r'=\ell_A(v')<r$. Clearly, (a) still holds. For (b), in the edge case
+we have $v'\notin A_{r'-1}$, while in the subpath case any defined
+$I_A(P_2,r'-1)$ is contained in $P_3$ and starts at or after $v$ by the
+choice of $v'$. Since $|V(P_2)\cap A_{i-1}|\geq 2$, \eqref{eq:separation}
+gives $V(P_2)\cap B_j=\emptyset$, so no subpath or unused edge required on
+the $B$-side is affected.
+
+Next, suppose that $P_0$ uses a component $H$ of $G-U_0$. Since $r>0$,
+we have $u\notin A_0$, and \eqref{eq:separation} gives $v\notin B_0$.
+Hence $H\notin\mathcal H$ by (2). By (a) and (b) before the step, the endpoint
+$u$ cannot be internal to an intact interval or incident with an unused
+edge of $M_1$. Thus $u\notin A_{r-1}^\circ$. If $H$ had a neighbor in
+$A_{r'-1}^\circ$, this neighbor would be distinct from $u$ and joined
+to $u$ by a $U_0$-path through $H$, giving $\ell_A(u)\leq r'<r$.
+If $H$ had a neighbor in $B_{s-1}^\circ$ distinct from $v$, then
+$v\in B_s$. If $v$ itself belonged to $B_{s-1}^\circ$, then
+$|V(P_2)\cap B_{s-1}|\geq 2$. Both alternatives contradict
+\eqref{eq:separation}. All previously used components still satisfy
+(c) since $A_{r'-1}^\circ\subseteq A_{r-1}^\circ$.
+
+Since $r+s$ decreases at each step, this process terminates when $r=s=0$.
+At termination, $C$ cannot remain separate, since otherwise the $A$-end
+would belong to $A_0\cap V(M_1)$, contradicting (1). If at least one step
+was performed, then the last new end lies on a member of $\mathcal P$
+disjoint from the opposite initial set by~\eqref{eq:separation} or its
+symmetric form. If no step was performed, then (1) rules out (i), so only
+(ii) can occur and the endpoint on $xz\in M_1$ lies in $B_0\setminus A_0$
+by (1). Therefore, $P$ is a path in $G-W$ between $x_0\in A_0$ and
+$y_0\in B_0$ with $\{x_0,y_0\}\not\subseteq A_0\cap B_0$ satisfying all
+conditions in (3), a contradiction. This completes the proof of
+Lemma~\ref{lem:hop}.
+\end{proof}
+
+Now return to the cycle $C$ and the sets $S,T\subseteq Z$ and $M_1$ in
+Subsection~\ref{sec:hopping}. We specialize the construction above by
+setting $W=S\cup T$, so that $U_0=V_0$ and $U_0$-paths coincide with
+$V_0$-paths. Let $A_0$ and $B_0$ be the sets of vertices in
+$V(\mathcal P)=V_0\setminus(S\cup T)$ joined by $V_0$-paths to $S$ and $T$,
+respectively, and let $\mathcal H$ be the set of all outside components
+adjacent to $S\cup T$.
+
+\begin{lemma}\label{lem:cuts}
+Suppose that every $s\in S$ and $t\in T$ are joined by an alternating path
+in $G_1[S\cup T]$, that $S$ has no neighbor in $V(M_1)$ in $G_1$, and that
+no segment of $C$ contains distinct vertices in $A_0$ and $B_0$. Then
+$M_1=\emptyset$, $|A^*\setminus A^\circ|=k-|T|$, and
+$|B^*\setminus B^\circ|=k-|S|$. Moreover, on each segment of $C$, either
+only one of $A^*$ and $B^*$ appears, in at least two vertices, or both
+appear at the same single vertex.
+\end{lemma}
+
+\begin{proof}
+We first verify that Lemma~\ref{lem:hop} applies. Condition (1) holds since
+$S$ has no neighbor in $V(M_1)$ in $G_1$ and no segment of $C$ contains
+distinct vertices in $A_0$ and $B_0$. Since no edge incident with an
+outside component belongs to $M$, every outside component adjacent to $S$
+or $T$ joins all its neighbors in $V(\mathcal P)$ by $V_0$-paths to $S$ or
+$T$, so (2) holds. Suppose that a path $P$ as in (3) exists between
+$x_0\in A_0$ and $y_0\in B_0$ with $\{x_0,y_0\}\not\subseteq A_0\cap B_0$.
+Then $x_0\ne y_0$, and any $V_0$-paths from $x_0$ to $S$ and from $y_0$ to
+$T$ use only components in $\mathcal H$ and cannot use a common component,
+since a common component would imply $\{x_0,y_0\}\subseteq A_0\cap B_0$. By
+Observation~\ref{obs:lift}, $P$ can be closed through $S\cup T$ and
+$\mathcal H$ into a good cycle containing more than $q$ edges of $M$, a
+contradiction. Hence (3) holds, and conclusions (i) and (ii) of
+Lemma~\ref{lem:hop} follow.
+
+Let $R_S=S\cup A^\circ$ and $R_T=T\cup B^\circ$. By definition,
+$N_{G_1}(R_S)\subseteq T\cup(A^*\setminus A^\circ)$ and
+$N_{G_1}(R_T)\subseteq S\cup(B^*\setminus B^\circ)$. Indeed, any edge of
+$M$ leaving $R_S$ must join $S$ to $T$, and every other neighbor of $R_S$
+in $G_1$ outside $T$ is reached by a $V_0$-path, which puts it in
+$A^*\setminus A^\circ$. The inclusion for $N_{G_1}(R_T)$ holds similarly.
+Since $G_1$ is $k$-connected, $(R_S\cup R_T)\cap(V(C)\cap V(M))=\emptyset$,
+and $|V(C)\cap V(M)|=2q\geq k$, we have $|N_{G_1}(R_S)|\geq k$ and
+$|N_{G_1}(R_T)|\geq k$.
+
+On each segment of $C$, only the first and last vertices of $A^*$ lie in
+$A^*\setminus A^\circ$ (contributing $1$ if $|V(P_1)\cap A^*|=1$). On each
+edge of $M_1$, at most one endpoint lies in $A^*\setminus A^\circ$, since
+an edge of $M_1$ with both endpoints in $A^*$ has both endpoints in
+$A^\circ$. The same holds for $B^*\setminus B^\circ$. By
+Lemma~\ref{lem:hop}(i), each member of $\mathcal P$ contributes at most $2$
+to $|A^*\setminus A^\circ|+|B^*\setminus B^\circ|$. Therefore,
+\[
+ 2k\leq |N_{G_1}(R_S)|+|N_{G_1}(R_T)|
+ \leq |S|+|T|+2q+2|M_1|=2k.
+\]
+It follows that equality holds throughout, which yields
+$|A^*\setminus A^\circ|=k-|T|$, $|B^*\setminus B^\circ|=k-|S|$, and the
+asserted segment types. Suppose for a contradiction that $M_1\ne\emptyset$,
+and take $xz\in M_1$. Equality requires one endpoint, say $x$, to lie in
+$A^*\cap B^*$ and the other endpoint $z$ to lie outside $A^*\cup B^*$. Then
+$z$ has no neighbor in $S\cup T$ in $G_1$. Every other member of
+$\mathcal P$ meets $A^*\cup B^*$, and since no edge from $z$ to another
+member belongs to $M$, Lemma~\ref{lem:hop}(ii) implies that each other
+member of $\mathcal P$ contains at most one neighbor of $z$ in $G_1$. Since
+$|M_1|\leq p-1$, we obtain
+$d_{G_1}(z)\leq 1+q+(|M_1|-1)\leq k-1$, contradicting the $k$-connectivity
+of $G_1$. Thus $M_1=\emptyset$. This completes the proof of
+Lemma~\ref{lem:cuts}.
+\end{proof}
+
+\subsection{Moving an end of a path}
+\label{sec:adjust}
+
+\begin{observation}\label{obs:adjust}
+Let $U,F,X$ be pairwise disjoint subsets of $V(G)$ such that
+$N(X)\subseteq U\cup F$ and $X$ is complete to $U\cup F$. Let $s\in U$
+satisfy $|F\setminus N(s)|\leq |X|$. If $P$ is a path in $G-U$ from
+$y\notin X$ to $x\in F$ with $x\ne y$, then $G[V(P)\cup X]$ contains a path
+from $y$ to a vertex in $(F\cup X)\cap N(s)\setminus\{y\}$ that retains
+every edge of $P$ not incident with $X$.
+\end{observation}
+
+\begin{proof}
+Suppose for a contradiction that no such path exists. Then $x\notin N(s)$
+and $X\subseteq V(P)$, since otherwise $P$ itself works or we can extend
+$P$ from $x$ to a vertex in $X\setminus V(P)\subseteq N(s)$. Orient $P$
+from $y$ to $x$. The predecessor of $x$ on $P$ lies outside $X$, since
+otherwise $P-x$ ends at a vertex in $X\setminus\{y\}\subseteq N(s)$. Hence,
+for each $w\in X$, its successor $w^+$ on $P$ belongs to
+$(F\cup X)\setminus\{x\}$. Rotating $P$ to
+$P[y,w]\cup wx\cup\overleftarrow{P[w^+,x]}$ shows that $w^+\notin N(s)$, so
+$w^+\in F\setminus N(s)$. Since $x\in F\setminus N(s)$ and the $|X|$
+successors $w^+$ ($w\in X$) are pairwise distinct and different from $x$,
+we obtain $|F\setminus N(s)|\geq |X|+1$, a contradiction.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{the main theorem}}
+\label{sec:proof}
+
+\subsection{Reducing to one omitted edge}
+\label{sec:reduce}
+
+For each good cycle $C$ with $|E(C)\cap M|=q$, define a graph $G_2$ on $Z$
+by joining two vertices if they are the endpoints of an alternating path in
+$G_1[Z]$. Then $M_0\subseteq E(G_2)$. For $t\in Z$, let $R(t)=N_{G_2}(t)$
+and $T(t)=\{v\in Z:R(v)=R(t)\}$.
+
+\begin{lemma}\label{lem:multi}
+For every good cycle $C$ with $|E(C)\cap M|=q$, $G_2$ is complete
+multipartite.
+\end{lemma}
+
+\begin{proof}
+Since vertices with the same neighborhood in $G_2$ form an independent set,
+it suffices to show that $R(t)\cup T(t)=Z$ for every $t\in Z$. Suppose for
+a contradiction that $R(t)\cup T(t)\ne Z$ for some pair $(C,t)$. Choose
+such a pair $(C,t)$ minimizing $|R(t)|$ and, subject to that, minimizing
+$|L_C(R(t))|$. Set $S=R(t)$ and $T=T(t)$. Then $S$ and $T$ are disjoint and
+nonempty. Moreover, no vertex $v\in Z$ satisfies $R(v)\subsetneq S$.
+Otherwise, $t\notin R(v)$, and the minimality of $|R(t)|$ implies
+$R(v)\cup T(v)=Z$, so $t\in T(v)$ and hence $R(v)=R(t)=S$, a contradiction.
+
+We first show that $N_{G_1[Z]}(S)\subseteq T$. Let $xz\in E(G_1[Z])$ with
+$x\in S$ and $z\notin S$. Fix an alternating $(t,x)$-path $P_1$ in
+$G_1[Z]$. For any $y\in R(z)$, take an alternating $(z,y)$-path $P_2$ in
+$G_1[Z]$. If $V(P_1)\cap V(P_2)=\emptyset$, then $xz\notin M_0$ and
+$P_1\cup xz\cup P_2$ is an alternating $(t,y)$-path. Otherwise, starting at
+$t$ along $P_1$, let $w$ be the first vertex of $P_1$ on $P_2$. Since the
+mate of $w$ lies on both $P_1$ and $P_2$, the edge of $M_0$ incident with
+$w$ goes forward along $P_1$. Following $P_1$ from $t$ to $w$ and then
+following $P_2$ in the direction starting with this edge of $M_0$ gives an
+alternating path from $t$ to $z$ or $y$. Since $z\notin S$, we have
+$y\in S$ in both cases. This implies that $R(z)\subseteq S$, so $R(z)=S$
+and $z\in T$.
+
+Since $M_0\subseteq E(G_2)$, every vertex of $T$ has its mate in $S$, and
+$N_{G_1[Z]}(S)\subseteq T$ implies that every vertex of $S$ has its mate in
+$S\cup T$. It follows that $S\cup T$ is a union of pairs matched by $M_0$.
+Furthermore, every alternating path in $G_1[Z]$ starting in $T$ stays in
+$S\cup T$. Indeed, every prefix ending with an edge of $M_0$ ends in $S$,
+so its next vertex, if any, lies in $S\cup T$. In particular, every
+$s\in S$ and $t'\in T$ are joined by an alternating path in
+$G_1[S\cup T]$.
+
+If no segment of $C$ contains distinct vertices in $A_0$ and $B_0$, then
+Lemma~\ref{lem:cuts} gives $M_1=\emptyset$ and hence $S\cup T=Z$, a
+contradiction. Otherwise, let $C'$ be the good cycle given by
+Observation~\ref{obs:reroute}, and denote the corresponding objects for
+$C'$ with primes. Note that $Z$ is unchanged, and no vertex of $S$ gains a
+neighbor in $G_1'[Z]$. Hence every alternating path in $G_1'[Z]$ starting
+at $t$ is also an alternating path in $G_1[Z]$. Indeed, such a path starts
+with the unchanged edge of $M_0$ incident with $t$, and after each edge of
+$M_0$ the prefix ends in $S$, so the following edge also belongs to
+$G_1[Z]$.
+
+It follows that $R'(t)\subseteq S$. Any edge of $M_0$ outside $S\cup T$ has
+neither endpoint in $R'(t)$, and its endpoints cannot both lie in the
+independent set $T'(t)$. Therefore, $R'(t)\cup T'(t)\ne Z$. If
+$R'(t)\subsetneq S$, then $|R'(t)|<|R(t)|$, and if $R'(t)=S$, then
+$|L_{C'}(S)|<|L_C(S)|$ by Observation~\ref{obs:reroute}. In either case, we
+obtain a contradiction to the choice of $(C,t)$. This completes the proof
+of Lemma~\ref{lem:multi}.
+\end{proof}
+
+Suppose that each segment of $C$ has either two marked vertices with the
+same single label or one marked vertex carrying all labels. A segment of
+the latter type is called \emph{common}.
+
+\begin{observation}\label{obs:run}
+If two distinct labels appear on noncommon segments, then there exist
+consecutive segments $P_1$ and $P_2$, separated by $uv\in M$ with $u$ last
+on $P_1$ and $v$ first on $P_2$, such that the first marked vertex $x$ on
+$P_1$ and the last marked vertex $y$ on $P_2$ satisfy $x\ne u$, $y\ne v$,
+and can be assigned distinct labels. Moreover, if a common segment exists,
+we may choose $P_1$ and $P_2$ so that at least one of them is common.
+\end{observation}
+
+\begin{proof}
+If no segment is common, take two consecutive segments with different
+labels. Otherwise, take any maximal run of common segments, together with
+the noncommon segments immediately before and after it. Starting just
+after the preceding noncommon segment, let $P_2$ be the first segment
+whose last marked vertex is not its first vertex. Such a segment exists
+since the noncommon segment following the run has two marked vertices.
+Its predecessor $P_1$ either has two marked vertices or has its only
+marked vertex at its first vertex. In either case the first marked vertex
+of $P_1$ is not its last vertex, since every segment has at least two
+vertices. At least one of $P_1,P_2$ is common, so we can assign distinct
+labels to the two chosen vertices.
+\end{proof}
+
+Among all good cycles $C$ with $|E(C)\cap M|=q$, choose one minimizing
+$|L_C(Z)|$. Since $M_0\subseteq E(G_2)$, every part of $G_2$ contains at
+most one endpoint of each edge of $M_0$, so each part has size at most $p$
+and $G_2$ has at least two parts. For each part $U$ of $G_2$, apply the
+specialization in Subsection~\ref{sec:twocut} with $S=U$ and
+$T=Z\setminus U$. Write $A_i(U)$, $A(U)$, and $A^\circ(U)$ for $A_i$,
+$A^*$, and $A^\circ$, respectively, and set $F_U=A(U)\setminus A^\circ(U)$.
+By Lemma~\ref{lem:multi}, every $s\in U$ and $t\in Z\setminus U$ are joined
+by an alternating path in $G_1[Z]$, and $M_1=\emptyset$. By the choice of
+$C$ and Observation~\ref{obs:reroute}, no segment of $C$ contains distinct
+vertices in $A_0$ and $B_0$. Therefore, Lemmas~\ref{lem:hop}
+and~\ref{lem:cuts} apply to every part $U$ of $G_2$.
+
+\begin{lemma}\label{lem:twoclass}
+$G_2$ has two parts $A$ and $B$, each of size $p$, and $G_1[Z]=G[Z]$ is
+bipartite with parts $A$ and $B$. Mark the vertices of $F_U$ with label $U$
+for each $U\in\{A,B\}$. Then each segment of $C$ is either common or has
+two marked vertices with the same label. Moreover, the two labels appear on
+equally many noncommon segments, and each appears on at least one noncommon
+segment.
+\end{lemma}
+
+\begin{proof}
+Let $m$ be the number of parts of $G_2$, and set $c_U=|U|$ for each part
+$U$. Then $c_U\leq p$ and $m\geq 2$. For each part $U$, give every
+vertex of $F_U$ the label $U$.
+
+For distinct parts $U$ and $W$ of $G_2$, monotonicity gives
+$A_i(W)\subseteq B_i(U)$, where $B_i(U)$ denotes the set obtained from
+$Z\setminus U$. By Lemma~\ref{lem:hop}(i), no segment of $C$ contains
+distinct vertices in $A(U)$ and $A(W)$. We claim that for every $i\geq 0$,
+\[
+ B_i(U)=\bigcup_{W\ne U} A_i(W).
+\]
+This holds for $i=0$ by definition. If it holds for some $i\geq 0$, then on
+every segment containing at least two vertices of $B_i(U)$, all these
+vertices belong to $A_i(W)$ for a single part $W\ne U$. Hence taking
+interval interiors commutes with the union over $W\ne U$, which gives
+$B_i^\circ(U)=\bigcup_{W\ne U}A_i^\circ(W)$ and therefore proves the
+equality for $i+1$.
+
+By Lemma~\ref{lem:cuts}, every segment containing at least two vertices of
+some $A(U)$ has exactly two marked vertices, both labeled $U$. On every
+other segment, all parts mark the same single vertex, since if some part
+$U$ did not meet that segment, then $U$ would contribute $0$ and
+$Z\setminus U$ would contribute at most $1$ on that segment, contradicting
+Lemma~\ref{lem:cuts}. Let $s$ be the number of common segments, and let
+$d_U$ be the number of noncommon segments labeled $U$. By
+Lemma~\ref{lem:cuts},
+\begin{equation}\label{eq:counts}
+ s+2d_U=|F_U|=k-(2p-c_U)=q-p+c_U.
+\end{equation}
+Summing~\eqref{eq:counts} over all $m$ parts and using $\sum_U d_U=q-s$, we
+obtain $(m-2)(s-q+p)=0$.
+
+Suppose first that $m\geq 3$. Then $s=q-p$, and~\eqref{eq:counts} gives
+$c_U=2d_U\geq 2$ for every part $U$. Moreover, if $c_U<p$, then
+$A^\circ(U)=\emptyset$. Indeed, by the recursive definition and the
+separation of distinct parts on each segment, we have
+$N_{G_1}(A^\circ(U))\subseteq U\cup F_U$ and
+$|U\cup F_U|=q-p+2c_U<q+p=k$. If $A^\circ(U)\ne\emptyset$, then $U\cup F_U$
+would separate $A^\circ(U)$ from $(V(C)\cap V(M))\setminus F_U$ in $G_1$
+(note that $|V(C)\cap V(M)|=2q\geq k>|F_U|$), contradicting the $k$-connectivity
+of $G_1$.
+
+Let $A$ be a part of maximum size, and let $Y$ be the set of mates of $A$
+under $M_0$. Then $Y$ is an independent set in $G_1$, since an edge of
+$G_1$ between two vertices of $Y$ would yield an alternating path of length
+$3$ between their mates in $A$. For each $y\in Y$, let $U$ be the part
+containing $y$. Then $U\ne A$, and $c_U<p$ since $|A|+c_U\leq 2p$ and
+$m\geq 3$. Thus $A^\circ(U)=\emptyset$, which implies
+$N_{G_1}(y)\setminus Z\subseteq F_U$. Since $Y$ is independent in $G_1$ and
+$|Y|=|A|$, we have
+\[
+ k\leq d_{G_1}(y)\leq (2p-|A|)+(q-p+c_U)\leq k.
+\]
+It follows that $|A|=c_U<p$ and every vertex $y\in Y$ is complete to
+$Z\setminus Y$ in $G_1$. Since $|A\cup Y|=2|A|<2p$, we can choose an edge
+$uv\in M_0$ outside $A\cup Y$. Since $|A|=c_U\geq 2$, we can also choose two
+distinct edges $a_1y_1,a_2y_2\in M_0$ with $a_1,a_2\in A$ and
+$y_1,y_2\in Y$. Then $a_1y_1uvy_2a_2$ is an alternating path in $G_1[Z]$
+between $a_1$ and $a_2$, contradicting that $A$ is independent in $G_2$.
+
+Therefore, $m=2$, and the two parts $A$ and $B$ each have size $p$.
+By~\eqref{eq:counts}, $|F_A|=|F_B|=q$ and $d_A=d_B$. If $s=q$, then the $q$
+marked vertices on the common segments separate $Z$ from
+$V(C)\setminus F_A$ in $G_1$, contradicting $q<k$. Thus $d_A=d_B>0$. Any
+edge of $G_1$ inside $A$ or $B$ would yield an alternating path of length
+$3$ between two vertices of the other part, so $G_1[Z]$ is bipartite with
+parts $A$ and $B$. In particular, every outside component $H$ has at most
+one neighbor in $A$ and at most one neighbor in $B$. If $H$ had a neighbor
+in $A$ and a neighbor in $B$, then all neighbors of $H$ on $C$ would lie in
+$F_A\cap F_B$, giving $|N_G(H)|\leq s+2\leq q<k$. However,
+$|V(C)\cap V(M)|=2q>q$, so $N_G(H)$ would separate $H$ from
+$(V(C)\cap V(M))\setminus N_G(H)$ in $G$, a contradiction. Hence no outside
+component is adjacent to both $A$ and $B$, which implies $G_1[Z]=G[Z]$.
+This completes the proof of Lemma~\ref{lem:twoclass}.
+\end{proof}
+
+\begin{lemma}\label{lem:p1}
+We have $p=1$.
+\end{lemma}
+
+\begin{proof}
+Suppose for a contradiction that $p\geq 2$. For each $U\in\{A,B\}$ in
+Lemma~\ref{lem:twoclass}, let $X_U=A^\circ(U)\cup L_C(U\cup A^\circ(U))$.
+We first show that $N_G(X_U)\subseteq U\cup F_U$. By definition of $X_U$,
+every vertex of $N_G(X_U)$ lies in $V_0$, and those on $C$ belong to
+$A(U)\setminus X_U=F_U$. Moreover, $X_U$ has no neighbor in $Z\setminus U$,
+since such a neighbor would either give an outside component adjacent to
+both $A$ and $B$ or join a vertex of $A^\circ(U)$ to $Z\setminus U$ by a
+$V_0$-path, both of which are impossible by Lemma~\ref{lem:twoclass} and
+Lemma~\ref{lem:hop}(i). If $X_U\ne\emptyset$, then since $|U\cup F_U|=p+q=k$
+and $(V(C)\cap V(M))\setminus F_U\ne\emptyset$, the $k$-connectivity of $G$
+forces $N_G(X_U)=U\cup F_U$. Since $X_U\cap V(M)=\emptyset$,
+Lemma~\ref{lem:sat} implies that $X_U$ is complete to $U\cup F_U$. In
+particular, $L_C(U\cup A^\circ(U))=\emptyset$, since $p\geq 2$ and no
+outside component has two neighbors in $U$. Thus $X_U=A^\circ(U)$. By the
+segment classification in Lemma~\ref{lem:twoclass}, we have
+$X_A\cap(F_B\cup X_B)=\emptyset$ and $X_B\cap(F_A\cup X_A)=\emptyset$.
+
+For each $U\in\{A,B\}$ and every $s\in U$, we have
+$N_G(s)\subseteq (Z\setminus U)\cup F_U\cup X_U$. Since
+$d_G(s)\geq k=p+|F_U|$ and $|Z\setminus U|=p$, it follows that
+$|F_U\setminus N_G(s)|\leq |X_U|$. By Lemma~\ref{lem:twoclass} and
+Observation~\ref{obs:run}, we can choose consecutive segments $P_1$ and
+$P_2$ separated by $uv\in M$, with $x\in V(P_1)\setminus\{u\}$ and
+$y\in V(P_2)\setminus\{v\}$, such that $x\in F_A$ and $y\in F_B$ (after
+swapping $A$ and $B$ if necessary). Then $P=C[y,x]$ avoids $u$ and $v$ and
+contains all $q-1$ edges of $(E(C)\cap M)\setminus\{uv\}$.
+
+Since $p\geq 2$, we can choose $s\in A$ and $t\in B$ with $st\notin M_0$.
+Since $G_2$ is complete bipartite with parts $A$ and $B$ and
+$G_1[Z]=G[Z]$, there is an alternating $(s,t)$-path $P_0$ in $G[Z]$ using at
+least two edges of $M_0$. Since $y\in F_B$ and $F_B\cap X_A=\emptyset$,
+we may apply Observation~\ref{obs:adjust} to $P$ with $(A,F_A,X_A,s)$.
+This moves the endpoint $x$ to a vertex
+$x'\in (F_A\cup X_A)\cap N_G(s)$. Since $x'\notin X_B$, applying
+Observation~\ref{obs:adjust} again to the reversed path with $(B,F_B,X_B,t)$
+moves the endpoint $y$ to a vertex $y'\in (F_B\cup X_B)\cap N_G(t)$. Since $(X_A\cup X_B)\cap V(M)=\emptyset$, both adjustments avoid $Z$, add
+no vertex of $V(M)$, and preserve all $q-1$ edges of
+$(E(C)\cap M)\setminus\{uv\}$. Combining the adjusted $(y',x')$-path
+with $x's$, $P_0$, and $ty'$ produces a good cycle containing at least
+$(q-1)+2=q+1$ edges of $M$, a contradiction. This completes the proof of
+Lemma~\ref{lem:p1}.
+\end{proof}
+
+\subsection{The omitted edge}
+\label{sec:component}
+
+By Lemma~\ref{lem:p1}, we have $q=k-1$. Let $C$ be any good cycle omitting
+only one edge $e=ab\in M$. Let $H$ be the component of $G-C$ containing
+$e$, and let $H_0$ be the block of $H$ containing $e$, where a bridge is
+regarded as a block of order $2$. Set $r=|V(H_0)|$. For each $t\in V(H_0)$,
+let $H_t$ be the subgraph of $H$ induced by $t$ together with all
+components of $H-H_0$ adjacent to $t$. By the block decomposition of $H$,
+the vertex sets $V(H_t)$ ($t\in V(H_0)$) partition $V(H)$, each $H_t$ is
+connected, and all edges of $H$ between distinct $H_t$ belong to $E(H_0)$.
+A vertex of $C$ having a neighbor in $H_0$ is called an \emph{attachment}
+of $H_0$.
+
+\begin{lemma}\label{lem:profile}
+$H_0$ is a clique, and $N(H_t)\cap V(C)=N(t)\cap V(C)$ for every
+$t\in V(H_0)$. Moreover, each segment of $C$ is of one of the following two
+types:
+\begin{itemize}
+\item a \emph{common segment} has a unique attachment, which is adjacent to
+every vertex of $H_0$,
+\item on a \emph{$t$-segment}, the attachments form a subpath of order at
+least $2$, and each attachment has $t$ as its unique neighbor in $H_0$.
+\end{itemize}
+For every $t\in V(H_0)$, the number of $t$-segments is positive and
+independent of $t$. Furthermore, if $r\geq 3$, then $H=H_0$, each
+$t\in V(H_0)$ has exactly one $t$-segment, and its attachment subpath is a
+single edge.
+\end{lemma}
+
+\begin{proof}
+We first note that for any distinct $t,s\in V(H_0)$, there is a
+$(t,s)$-path in $H_0$ containing $e$. This is immediate when $r=2$. When
+$r\geq 3$, subdividing $e$ in the $2$-connected graph $H_0$ yields a
+$2$-connected graph, and a $2$-fan from the subdivision vertex to $\{t,s\}$
+gives the desired $(t,s)$-path in $H_0$.
+
+Orient $C$, and apply the construction in Subsection~\ref{sec:twocut} with
+$M_1=\emptyset$ and $W=V(H)$, so that $\mathcal P$ consists of the $q$
+segments of $C$ and $U_0=V(C)\cup V(H)$. For each $t\in V(H_0)$, start from
+$A_0(t)=N(H_t)\cap V(C)$, let $A(t)$ and $A^\circ(t)$ denote the resulting
+sets $A^*$ and $A^\circ$, and set $F_t=A(t)\setminus A^\circ(t)$.
+
+We claim that for all distinct $t,s\in V(H_0)$, no segment of $C$ contains
+distinct vertices in $A(t)$ and $A(s)$. Indeed, any distinct vertices
+$x_0\in A_0(t)$ and $y_0\in A_0(s)$ can be joined through $H_t$, $H_0$, and
+$H_s$ by a path $P_H$ containing $e$ whose internal vertices all lie in
+$H$. Hence no segment of $C$ contains distinct vertices in $A_0(t)$ and
+$A_0(s)$, since replacing the subpath between them on that segment by $P_H$
+would produce a cycle through $M$. Similarly, $G-V(H)$ contains no path
+through $M\setminus\{e\}$ between distinct vertices in $A_0(t)$ and
+$A_0(s)$, since closing such a path with $P_H$ would also produce a cycle
+through $M$. Applying Lemma~\ref{lem:hop}(i) with $A_0=A_0(t)$,
+$B_0=A_0(s)$, and $\mathcal H=\emptyset$ proves the claim.
+
+For each $t\in V(H_0)$, let $X_t$ consist of $(V(H_t)\setminus\{t\})\cup A^\circ(t)$
+together with the vertex sets of all components of $G-(V(C)\cup V(H))$
+adjacent to $A^\circ(t)$. Then $N(X_t)\subseteq F_t\cup\{t\}$ and
+$N(X_t\cup\{t\})\subseteq F_t\cup N_{H_0}(t)$. Indeed, all neighbors of
+$X_t\cup\{t\}$ on $C$ lie in $F_t$ by the hopping construction, and no
+vertex of $A^\circ(t)$ has a neighbor in $H_s$ for $s\ne t$, since
+otherwise that vertex would belong to $A_0(s)\subseteq A(s)$ while its
+segment contains at least two vertices of $A(t)$. Since
+$(X_t\cup\{t\})\cap(V(C)\cap V(M))=\emptyset$ and $|V(C)\cap V(M)|=2q>k$,
+the $k$-connectivity of $G$ implies that
+\begin{equation}\label{eq:profile}
+ |F_t|\geq k-d_{H_0}(t)\geq q+2-r,
+\end{equation}
+and if $X_t\ne\emptyset$, then $|F_t\cup\{t\}|\geq k$ since
+$X_t\cap V(M)=\emptyset$, which gives $|F_t|\geq k-1=q$.
+
+Mark the vertices of $F_t$ with label $t$ for each $t\in V(H_0)$. By the
+separation proved above, every segment with at least two marked vertices
+has exactly two marked vertices, and they carry the same single label. Let
+$d$ be the number of such segments, and let $L\subseteq V(H_0)$ be the set
+of labels occurring on them. Clearly, $|L|\leq d$. If $L\ne V(H_0)$, then
+$\bigcup_{t\in V(H_0)\setminus L}V(H_t)$ is nonempty and its neighborhood in
+$G$ is contained in $L$ together with the marked vertices on the remaining
+$q-d$ segments. Since each of those $q-d$ segments has at most one marked
+vertex, this neighborhood has size at most $|L|+(q-d)\leq q<k$. Since
+$|V(C)\cap V(M)|=2q>q$, this contradicts the $k$-connectivity of $G$. Thus
+$L=V(H_0)$, so $d\geq r$ and
+\[
+ r(q+2-r)\leq\sum_{t\in V(H_0)}|F_t|
+ \leq 2d+r(q-d)=r(q+2-r)-(r-2)(d-r).
+\]
+It follows that equality holds throughout. By~\eqref{eq:profile}, $H_0$ is
+a clique and $|F_t|=q+2-r$ for every $t\in V(H_0)$. Moreover, each of the
+remaining $q-d$ segments has a unique marked vertex carrying all labels in
+$V(H_0)$. Consequently, each label $t\in V(H_0)$ appears on the same
+positive number of segments among the $d$ noncommon segments.
+
+It remains to show that $N(H_t)\cap V(C)=N(t)\cap V(C)=F_t\cup A^\circ(t)$
+for every $t\in V(H_0)$.
+If $r\geq 3$, then $d=r$ and $|F_t|=q+2-r<q$, which forces $X_t=\emptyset$.
+This implies that $H=H_0$, $A^\circ(t)=\emptyset$, and
+$F_t=A(t)=A_0(t)=N(t)\cap V(C)$, so the two marked vertices on each
+$t$-segment are consecutive on $C$.
+
+Suppose now that $r=2$, and write $V(H_0)=\{t,t'\}$. Then $|F_t|=q$. If
+$X_t\ne\emptyset$, then $N(X_t)=F_t\cup\{t\}$ by $k$-connectivity, and
+Lemma~\ref{lem:sat} implies that $X_t$ is complete to $F_t\cup\{t\}$. Since
+$N(t)\subseteq X_t\cup F_t\cup\{t'\}$ and $d_G(t)\geq k=q+1$, we obtain
+$|F_t\setminus N(t)|\leq |X_t|$ (which also holds when $X_t=\emptyset$).
+Suppose for a contradiction that $tz\notin E(G)$ for some $z\in F_t$. Then
+$G+tz$ contains a cycle through $M$ that uses both $tz$ and $e=tt'$.
+Deleting $t$ from this cycle gives a $(t',z)$-path in $G-\{t\}$ containing
+$M\setminus\{e\}$. Applying Observation~\ref{obs:adjust} with $U=\{t\}$,
+$F=F_t$, $X=X_t$, and $s=t$ replaces $z$ by a neighbor of $t$ while
+preserving $M\setminus\{e\}$ (since $X_t\cap V(M)=\emptyset$). Closing the
+resulting path through $t$ and $e=tt'$ yields a cycle in $G$ through $M$, a
+contradiction. Therefore, $F_t\subseteq N(t)\cap V(C)$, and since
+$A^\circ(t)\subseteq X_t\subseteq N(t)$ as well, we conclude that
+\[
+ N(t)\cap V(C)\subseteq A_0(t)\subseteq A(t)
+  \subseteq F_t\cup A^\circ(t)\subseteq N(t)\cap V(C).
+\]
+Thus equality holds throughout, which establishes the asserted description
+of all segments. This completes the proof of Lemma~\ref{lem:profile}.
+\end{proof}
+
+\subsection{Common neighbors}
+\label{sec:noshare}
+
+\begin{lemma}\label{lem:noshare}
+If some good cycle omits only $e=ab\in M$, then $N(a)\cap N(b)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Choose a shortest good cycle $C$ omitting only $e$, and keep the notation
+of Lemma~\ref{lem:profile}. On each $t$-segment of $C$, mark the first and
+last attachments with label $t$, and on each common segment mark its unique
+attachment with all labels in $V(H_0)$.
+
+Let $P_1$ and $P_2$ be any consecutive segments of $C$ satisfying the
+conclusion of Observation~\ref{obs:run}, separated by $f=uv\in M$, with
+first attachment $x\ne u$ on $P_1$ and last attachment $y\ne v$ on $P_2$.
+Choose distinct labels $t$ and $s$ at $x$ and $y$, respectively, and let
+$P=C[y,x]$. Joining $x$ and $y$ via $xt$, a $(t,s)$-path in $H_0$ through
+$e$, and $sy$, together with $P$, yields a good cycle $C'$ omitting only
+$f$. Denote the objects of Lemma~\ref{lem:profile} for $(C',f)$ with primes,
+and let $P_1'$ and $P_2'$ be the segments of $C'$ containing $x$ and $y$,
+respectively. Then $P_1'$ and $P_2'$ are the two segments of $C'$ incident
+with $e$, while the remaining $q-2$ segments of $C$ and $C'$ coincide.
+
+Notice that both $H_0$ and $H_0'$ are disjoint from $P$, and
+$V(H_0)\cap V(H_0')=\emptyset$. Indeed, if $r=2$, then
+$V(H_0)\subseteq V(C')$ while $V(H_0')\cap V(C')=\emptyset$. If $r\geq 3$,
+then $H=H_0$ by Lemma~\ref{lem:profile}, and every vertex of
+$V(C)\setminus V(C')$ has neighbors in $H_0$ only in $\{t,s\}\subseteq V(C')$,
+so any vertex of $V(H_0)\setminus V(C')$ is isolated from $f$ in $G-C'$ and
+hence cannot lie in $H'$.
+
+\begin{claim}\label{claim:new-gaps}
+The successor $w$ of $x$ on $C$ belongs to $V(H_0')$, and if $P_1$ is
+common on $C$, then $P_1'$ is common on $C'$ with attachment $x$. The
+analogous statements hold for $y$ and its predecessor on $C$.
+\end{claim}
+
+\begin{subproof}
+Note that $C[w,u]$ lies in $H'$. If $w\notin V(H_0')$, then
+Lemma~\ref{lem:profile} applied to $C'$ forces $V(H_0')=\{u,v\}$ and
+$w\in V(H'_u)$. Since $xw\in E(G)$, Lemma~\ref{lem:profile} gives
+$xu\in E(G)$, and replacing $C[x,u]$ by $xu$ produces a shorter good cycle
+omitting only $e$, contradicting the minimality of $|V(C)|$. Thus
+$w\in V(H_0')$.
+
+Suppose next that $P_1$ is common on $C$. Then $w$ has no neighbor in
+$H_0$. If $P_1'$ is not common on $C'$, then since $xw\in E(G)$ and
+$w\in V(H_0')$, Lemma~\ref{lem:profile} implies that $P_1'$ is a
+$w$-segment of $C'$. Hence $w$ has a neighbor $x'\ne x$ on $P_1'$. Since
+$V(P_1')\setminus V(P_1)\subseteq V(H_0)$ and $w$ has no neighbor in $H_0$,
+$x'$ must precede $x$ on $P_1$. Replacing $C[x',w]$ by $x'w$ then shortens
+$C$ while still omitting only $e$, a contradiction. The argument for $y$
+and its predecessor on $C$ is symmetric. This proves
+Claim~\ref{claim:new-gaps}.
+\end{subproof}
+
+We now compare $C$ and $C'$ on their $q-2$ unchanged segments. On the $C$
+side, retain the mark on every unchanged common segment, and on each
+unchanged $c$-segment retain both marks if neither $P_1$ nor $P_2$ is a
+$c$-segment, and retain no mark otherwise. Apply the same rule on the $C'$
+side with respect to $P_1'$ and $P_2'$. Every retained mark on the $C$ side
+can be joined to $x$ (and likewise to $y$) by a path through $e$ whose
+internal vertices lie in $H_0$, since we can pick distinct neighbors in
+$H_0$ for the two vertices (a common attachment is adjacent to all of
+$H_0$, and otherwise their labels differ). By Claim~\ref{claim:new-gaps},
+$x$ and $y$ are attachments of $H_0'$ on $P_1'$ and $P_2'$, respectively,
+so every retained mark on the $C'$ side can similarly be joined to $x$ or
+$y$ by a path through $f$ whose internal vertices lie in $H_0'$.
+
+We claim that each unchanged segment has at most $2$ retained marks in
+total, counting a vertex marked on both sides twice. Otherwise, some
+unchanged segment contains distinct vertices $z$ and $z'$, in this order
+along $P$, that carry a retained mark on one side and a retained mark on
+the other side. Then we can join $x$ to $z$ and $y$ to $z'$ through $H_0$
+and $H_0'$, respectively (or through $H_0'$ and $H_0$, respectively), so
+that one path contains $e$ and the other contains $f$. Together with
+$P[y,z]$ and $P[z',x]$, these two paths form a cycle in $G$ through $M$, a
+contradiction. Thus the total number of retained marks over all $q-2$
+unchanged segments is at most $2(q-2)$.
+
+Suppose that $C$ has at least one common segment. By
+Observation~\ref{obs:run}, we may choose $P_1$ and $P_2$ so that at least
+one of them is common, and then at least one of $P_1'$ and $P_2'$ is also
+common by Claim~\ref{claim:new-gaps}. On either side, if both changed
+segments are common, then every unchanged segment retains at least $1$ mark
+and at least two unchanged segments retain $2$ marks, giving at least $q$
+retained marks. If exactly one changed segment is common, let $h$ be
+the number of labels on the side under consideration and let $n$ be
+the number of noncommon segments of each label, as given by
+Lemma~\ref{lem:profile}. Among the unchanged segments, $n-1$ have
+the excluded label and retain no marks, while $(h-1)n$ retain two
+marks each. The others retain one mark each. The total is therefore
+$(q-2)+(h-1)n-(n-1)=q-1+(h-2)n\geq q-1$.
+Thus each side has at least $q-1$ retained marks, so
+$2(q-1)\leq 2(q-2)$, a contradiction. Therefore, $C$ has no common segment.
+
+Suppose next that $r\geq 3$. Since $C$ has no common segment,
+Lemma~\ref{lem:profile} implies that each label in $V(H_0)$ appears on
+exactly one segment and $q=r$. Here any pair of consecutive segments $P_1$
+and $P_2$ satisfies Observation~\ref{obs:run}. Every unchanged segment
+retains $2$ marks on the $C$ side, and therefore retains $0$ marks on the
+$C'$ side. It follows that no unchanged segment of $C'$ is common, and for
+every $c\in V(H_0')$, at least one of $P_1'$ and $P_2'$ must be a
+$c$-segment (since $C'$ has at least one $c$-segment and none of its
+marks can be retained). This forces $|V(H_0')|=2$, so $V(H_0')=\{u,v\}$. By
+Claim~\ref{claim:new-gaps}, the successor of $x$ on $P_1$ and the
+predecessor of $y$ on $P_2$ belong to $V(H_0')=\{u,v\}$, so they must be
+$u$ and $v$, respectively. Since this holds for every pair of consecutive
+segments of $C$, the attachments on every segment of $C$ are its two
+endpoints. Since the two attachments on each segment are consecutive by
+Lemma~\ref{lem:profile}, every segment of $C$ is a single edge.
+
+Fix one such exchange. Since $q=r\geq 3$, there is an unchanged segment
+$x_1y_1$, ordered along $P$. By reversing the orientations of $C$ and $C'$
+if necessary (which swaps $u$ with $v$, $x$ with $y$, and $x_1$ with
+$y_1$), we may assume that $x_1y_1$ is a $u$-segment of $C'$, so
+$ux_1,uy_1\in E(G)$. Since $v$ is the predecessor of $y$ on $P_2$, we also
+have $yv\in E(G)$. Joining $x$ to $x_1$ through $e$ in $H_0$ and joining
+$y$ to $y_1$ via the path $yvuy_1$, together with $P[y,x_1]$ and
+$P[y_1,x]$, gives a cycle in $G$ through $M$, a contradiction.
+
+Therefore, $r=2$. Since $e=ab$ is a bridge of $H$, $a$ and $b$ have no
+common neighbor outside $C$. Since $C$ has no common segment, $a$ and $b$
+have no common neighbor on $C$ either. Hence $N(a)\cap N(b)=\emptyset$.
+This completes the proof of Lemma~\ref{lem:noshare}.
+\end{proof}
+
+\begin{corollary}\label{cor:bridge}
+For every good cycle $C$ omitting only $e=ab\in M$, the edge $e$ is a
+bridge of $G-C$, and $C$ has equally many $a$-segments and $b$-segments,
+with at least one of each and no other segments.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:profile}, if $|V(H_0)|\geq 3$ or $C$ had a common
+segment, then $a$ and $b$ would have a common neighbor, contradicting
+Lemma~\ref{lem:noshare}. Thus $|V(H_0)|=2$ and $C$ has no common segment,
+and the remaining assertions follow from Lemma~\ref{lem:profile}. This
+completes the proof of Corollary~\ref{cor:bridge}.
+\end{proof}
+
+It follows from Corollary~\ref{cor:bridge} that $q=k-1$ is even. Hence $k$
+is odd, and therefore $G-M$ is connected by hypothesis.
+
+\subsection{Exchanging two edges of \texorpdfstring{$M$}{M}}
+\label{sec:exchange}
+
+Let $\mathcal C$ be the family of shortest good cycles among all good
+cycles of $G$ omitting one edge of $M$ (allowing the omitted edge to vary).
+For $C\in\mathcal C$ omitting $e=ab$, color every vertex on a $c$-segment
+of $C$ with color $c$, for each $c\in\{a,b\}$. An edge $f\in E(C)\cap M$ is
+called \emph{bicolored} if its two endpoints have different colors. For a
+bicolored edge $f$ of $C$ and $c\in\{a,b\}$, denote the endpoint of $f$ of
+color $c$ by $f_c$, and denote the neighbor of $f_c$ on its segment of $C$
+by $x_c(f)$. When $C$ is oriented, the bicolored edges alternate in
+direction between the two colors. By Corollary~\ref{cor:bridge}, the number
+of bicolored edges on $C$ is positive and even.
+
+\begin{lemma}\label{lem:switch}
+For every $C\in\mathcal C$ omitting $e=ab$, every bicolored edge $f$ of
+$C$, and each $c\in\{a,b\}$, both $f_c$ and $x_c(f)$ are adjacent to $c$.
+Moreover, replacing $f_a$ and $f_b$ in $C$ by $a$ and $b$, respectively,
+yields a cycle $C_f\in\mathcal C$ omitting $f$.
+\end{lemma}
+
+\begin{proof}
+Orient $C$ so that $f$ is directed from $f_a$ to $f_b$. Let $s$ be the
+first neighbor of $a$ on the segment ending at $f_a$, and let $t$ be the
+last neighbor of $b$ on the segment starting at $f_b$. By
+Lemma~\ref{lem:profile}, $a$ and $b$ each have at least two neighbors on
+their respective segments, so $s\ne f_a$ and $t\ne f_b$. Replacing $C[s,t]$
+by $sabt$ yields a good cycle omitting only $f$. Since $C\in\mathcal C$,
+the minimality of $|V(C)|$ implies that $C[s,t]$ has length at most $3$, so
+$C[s,t]=sf_af_bt$. Hence $s=x_a(f)$ and $t=x_b(f)$. Furthermore, the other
+neighbors of $a$ and $b$ on these two segments must be $f_a$ and $f_b$,
+respectively. Since $|V(C_f)|=|V(C)|$, we have $C_f\in\mathcal C$. This
+completes the proof of Lemma~\ref{lem:switch}.
+\end{proof}
+
+Choose $C\in\mathcal C$ maximizing the number $d$ of bicolored edges, and
+let $e=ab$ be the edge of $M$ omitted by $C$.
+
+\begin{lemma}\label{lem:local}
+Let $f$ and $g$ be distinct bicolored edges of $C$. Suppose that either
+$d=2$ or $f$ and $g$ are directed in the same way along $C$. Then for each
+$c\in\{a,b\}$, $f_c$ is adjacent to every vertex in
+$\{c,x_c(g)\}\setminus V(f)$, and symmetrically $g_c$ is adjacent to every
+vertex in $\{c,x_c(f)\}\setminus V(g)$.
+\end{lemma}
+
+\begin{proof}
+On $C_f$, color every vertex on an $f_c$-segment with color $c$, for each
+$c\in\{a,b\}$. Since $af_a,bf_b\in E(G)$ by Lemma~\ref{lem:switch}, the two
+segments of $C_f$ incident with $ab$ receive the same colors as the two
+corresponding segments of $C$. We show that the two segments of $C_f$
+incident with $g$ also retain their colors from $C$.
+
+If $d=2$, then $C_f\in\mathcal C$ also has exactly two bicolored edges by
+Corollary~\ref{cor:bridge} and the maximality of $d$. Thus on both $C$ and
+$C_f$, the segments form one contiguous run of $q/2$ segments of color $a$
+and one contiguous run of $q/2$ segments of color $b$. Since the two
+segments incident with $ab$ on $C_f$ retain their opposite colors from $C$,
+both runs are unchanged, so every segment retains its color.
+
+Suppose now that $d\geq 4$, and orient $C$ so that both $f$ and $g$ are
+directed from color $a$ to color $b$. Note that the segment ending at $g_a$
+is unchanged in $C_f$. If this segment had color $b$ on $C_f$, then $f_b$
+would have at least two neighbors on it, and hence a neighbor $z$ strictly
+before $g_a$ on this segment. By Lemma~\ref{lem:switch}, we have
+$ag_a,bx_b(f)\in E(G)$. Then
+\[
+ C[x_b(f),z]\cup zf_b\cup\overleftarrow{C[g_a,f_b]}
+ \cup g_aabx_b(f)
+\]
+is a cycle in $G$ through $M$, since it deletes from $C$ only $f_bx_b(f)$
+and the subpath from $z$ to $g_a$ inside a single segment, a contradiction.
+Reversing the orientation of $C$ and swapping $a$ and $b$ shows that the
+segment starting at $g_b$ also retains color $b$ on $C_f$.
+
+It follows that $g$ is bicolored on $C_f$ with the same endpoint colors as
+on $C$. If $x_c(g)\notin V(f)$, then $x_c(g)$ remains the neighbor of $g_c$
+on its segment in $C_f$, so Lemma~\ref{lem:switch} applied to $C_f$ gives
+$f_cx_c(g)\in E(G)$. Also $cf_c\in E(G)$ by Lemma~\ref{lem:switch} applied
+to $C$. The statement for $g_c$ follows by interchanging $f$ and $g$. This
+completes the proof of Lemma~\ref{lem:local}.
+\end{proof}
+
+\subsection{Completing the proof}
+\label{sec:final}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $C\in\mathcal C$ be the cycle chosen above, with $d$ bicolored edges
+and omitted edge $e=ab$. Since $G-M$ is connected, we can choose a shortest
+path $P$ in $G-M$ between the two color classes on $C$, with endpoints $z$
+of color $a$ and $w$ of color $b$. By the minimality of $|V(P)|$, all
+internal vertices of $P$ lie outside $V(C)$. Moreover, $P$ is disjoint from
+the component $H$ of $G-C$ containing $ab$. Indeed, by
+Corollary~\ref{cor:bridge}, $ab$ is a bridge of $H$, and by
+Lemma~\ref{lem:profile} the two components $H_a$ and $H_b$ of $H-ab$ have
+neighbors on $C$ only of colors $a$ and $b$, respectively, while $P$ avoids
+$ab\in M$. Furthermore, $z$ and $w$ are not consecutive on $C$. Otherwise,
+$f=zw$ belongs to $E(C)\cap M$ and is bicolored. By Lemma~\ref{lem:switch},
+$V(C_f)=(V(C)\setminus\{z,w\})\cup\{a,b\}$. Since the interior of $P$
+avoids both $C$ and $H$, the path $P$ joins $z$ and $w$ in $(G-C_f)-f$,
+contradicting Corollary~\ref{cor:bridge} applied to $C_f$.
+
+By Lemma~\ref{lem:profile}, we can choose a neighbor $z'\ne z$ of $a$ on
+the segment containing $z$, and a neighbor $w'\ne w$ of $b$ on the segment
+containing $w$. Orient $P$ from $z$ to $w$, and orient $C$ so that $w$
+precedes $w'$ on their segment. If $z$ precedes $z'$ on their segment, then
+\[
+ C[z',w]\cup\overleftarrow P\cup\overleftarrow{C[w',z]}\cup w'baz'
+\]
+is a cycle in $G$ through $M$, since the two deleted subpaths of $C$ lie
+within single segments, a contradiction. Thus $z'$ precedes $z$ on their
+segment, so $z',z,w,w'$ appear in this cyclic order along $C$. Define
+$C_1=C[z,w]\cup\overleftarrow P$ and $C_2=C[w',z']\cup z'abw'$. Then $C_1$
+and $C_2$ are vertex-disjoint cycles in $G$ that together cover $M$.
+
+Since $C[z,w]$ and $C[w',z']$ each have endpoints of different colors, each
+of them contains an odd number of bicolored edges of $C$, and together they
+contain all $d$ bicolored edges of $C$. If $d\geq 4$, then one of the two
+subpaths contains at least $3$ bicolored edges and hence contains bicolored
+edges of both directions, while the other contains at least $1$, so we can
+choose a bicolored edge $f$ on $C[z,w]$ and a bicolored edge $g$ on
+$C[w',z']$ directed in the same way along $C$. If $d=2$, let $f$ and $g$ be
+the unique bicolored edges on $C[z,w]$ and $C[w',z']$, respectively. In
+both cases, Lemma~\ref{lem:local} applies to $f$ and $g$.
+
+Since $z$ and $w$ are not consecutive on $C$, we cannot have
+$\{z,w\}=V(f)$, so we can choose $c\in\{a,b\}$ such that
+$f_c\notin\{z,w\}$. Let $f_cx$ be the edge of $C_1$ incident with $f_c$
+other than $f$, and let $g_cy$ be the edge of $C_2$ incident with $g_c$
+other than $g$. Since $f_c\notin\{z,w\}$, we have $x=x_c(f)$. Similarly,
+$y=x_c(g)$ if $g_c\notin\{w',z'\}$, and $y=c$ if $g_c\in\{w',z'\}$. Since
+$V(C_1)\cap V(C_2)=\emptyset$, we have $x\notin V(g)$ and $y\notin V(f)$.
+Therefore, Lemma~\ref{lem:local} gives $xg_c,yf_c\in E(G)$. Deleting
+$f_cx$ from $C_1$ and $g_cy$ from $C_2$ leaves two vertex-disjoint paths
+with endpoint pairs $\{f_c,x\}$ and $\{g_c,y\}$. Neither deleted edge
+belongs to $M$. Adding $xg_c$ and $yf_c$ joins these paths into a single
+cycle through $M$, a contradiction. This completes the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{Declaration}
+\noindent\textbf{Conflict of interest.}
+The authors declare that they have no known competing financial interests
+or personal relationships that could have influenced the work reported in
+this paper.
+
+\smallskip
+
+\noindent\textbf{Data availability.}
+Data sharing is not applicable since no datasets were generated or analyzed
+in this study.
+
+\section*{Declaration on the use of generative AI}
+
+The authors first proved the conjecture for $k=6$ and $k=7$, and then
+extended the result up to $k=10$ through interaction with ChatGPT. With the assistance of ChatGPT, the authors further developed the core ideas
+based on the hopping lemma to complete the general proof. Generative AI
+tools were also used to assist in checking proofs and polishing the
+exposition of this paper. The authors have carefully reviewed all outputs
+from these tools and take full responsibility for the mathematical content
+of the manuscript.
+{\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Be}
+C.~Berge,
+\newblock \emph{Graphs and Hypergraphs},
+\newblock North-Holland, Amsterdam, 1973.
+
+\bibitem{Berman}
+K.~A. Berman,
+\newblock Proof of a conjecture of H\"aggkvist on cycles and independent edges,
+\newblock \emph{Discrete Math.} \textbf{46} (1983), 9--13.
+
+\bibitem{BHT}
+A.~Bj\"orklund, T.~Husfeldt, and N.~Taslaman,
+\newblock Shortest cycle through specified elements,
+\newblock in \emph{Proceedings of the 23rd Annual ACM--SIAM Symposium on
+Discrete Algorithms (SODA 2012)},
+SIAM, Philadelphia, PA, 2012, 1747--1753.
+
+\bibitem{BT}
+B.~Bollob\'as and A.~Thomason,
+\newblock Highly linked graphs,
+\newblock \emph{Combinatorica} \textbf{16} (1996), 313--320.
+
+\bibitem{BL}
+J.~A. Bondy and L.~Lov\'asz,
+\newblock Cycles through specified vertices of a graph,
+\newblock \emph{Combinatorica} \textbf{1} (1981), 117--140.
+
+\bibitem{Bondy2008}
+J.~A. Bondy and U.~S.~R. Murty,
+\newblock \emph{Graph Theory},
+\newblock Graduate Texts in Mathematics, Vol.~244,
+Springer, London, 2008.
+
+\bibitem{BGGJR}
+N.~Bowler, E.~Ghorbani, F.~Gut, R.~W. Jacobs, and F.~Reich,
+\newblock Hitting cycles through prescribed vertices or edges,
+\newblock \emph{SIAM J. Discrete Math.} \textbf{40} (2026), 988--999.
+
+\bibitem{DN}
+M.~DeVos and K.~Nurse,
+\newblock Cycles through two edges in signed graphs,
+\newblock in \emph{European Conference on Combinatorics, Graph Theory and
+Applications (EUROCOMB '23)},
+2023, 349--354;
+\href{https://arxiv.org/abs/2306.05574}{arXiv:2306.05574}.
+
+\bibitem{D}
+G.~A. Dirac,
+\newblock In abstrakten Graphen vorhandene vollst\"andige 4-Graphen und
+ihre Unterteilungen,
+\newblock \emph{Math. Nachr.} \textbf{22} (1960), 61--85.
+
+\bibitem{EGL}
+Y.~Egawa, R.~Glas, and S.~C. Locke,
+\newblock Cycles and paths through specified vertices in $k$-connected
+graphs,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{52} (1991), 20--29.
+
+\bibitem{EG}
+P.~L. Erd\H{o}s and E.~Gy\H{o}ri,
+\newblock Any four independent edges of a 4-connected graph are contained
+in a circuit,
+\newblock \emph{Acta Math. Hungar.} \textbf{46} (1985), 311--313.
+
+\bibitem{Fan85}
+G.~Fan,
+\newblock Longest cycles in regular graphs,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{39} (1985), 325--345.
+
+\bibitem{G}
+R.~J. Gould,
+\newblock A look at cycles containing specified elements of a graph,
+\newblock \emph{Discrete Math.} \textbf{309} (2009), 6299--6311.
+
+\bibitem{HT}
+R.~H\"aggkvist and C.~Thomassen,
+\newblock Circuits through specified edges,
+\newblock \emph{Discrete Math.} \textbf{41} (1982), 29--34.
+
+\bibitem{HMPT}
+D.~A. Holton, B.~D. McKay, M.~D. Plummer, and C.~Thomassen,
+\newblock A nine point theorem for 3-connected graphs,
+\newblock \emph{Combinatorica} \textbf{2} (1982), 53--62.
+
+\bibitem{K}
+K.-i.~Kawarabayashi,
+\newblock One or two disjoint circuits cover independent edges:
+Lov\'asz--Woodall conjecture,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{84} (2002), 1--44.
+
+\bibitem{K08}
+K.-i.~Kawarabayashi,
+\newblock An improved algorithm for finding cycles through elements,
+\newblock in \emph{Integer Programming and Combinatorial Optimization
+(IPCO 2008)},
+Lecture Notes in Comput. Sci., Vol.~5035,
+Springer, Berlin, 2008, 374--384.
+
+\bibitem{KP}
+P.~Knappe and M.~Pitz,
+\newblock Circuits through prescribed edges,
+\newblock \emph{J. Graph Theory} \textbf{93} (2020), 470--482.
+
+\bibitem{LNZ}
+B.~Li, B.~Ning, and S.~Zhang,
+\newblock Long paths and cycles passing through specified vertices under
+the average degree condition,
+\newblock \emph{Graphs Combin.} \textbf{32} (2016), 279--295.
+
+\bibitem{Li13}
+H.~Li,
+\newblock Generalizations of Dirac's theorem in Hamiltonian graph
+theory---A survey,
+\newblock \emph{Discrete Math.} \textbf{313} (2013), 2034--2053.
+
+\bibitem{LWY}
+X.~Li, M.~Wang, and W.~Yang,
+\newblock Cycles through a matching in claw-free graphs,
+\newblock \emph{Discuss. Math. Graph Theory} \textbf{46} (2026),
+1017--1026.
+
+\bibitem{LY}
+X.~Li and W.~Yang,
+\newblock Hamiltonian cycles through two independent edges in 2-connected
+regular graphs,
+\newblock \href{https://arxiv.org/abs/2612.07207}{arXiv:2612.07207}, 2026.
+
+\bibitem{Locke}
+S.~C. Locke,
+\newblock A generalization of Dirac's theorem,
+\newblock \emph{Combinatorica} \textbf{5} (1985), 149--159.
+
+\bibitem{Lom}
+M.~V. Lomonosov,
+\newblock Cycles through prescribed elements in a graph,
+\newblock in \emph{Paths, Flows, and VLSI-Layout},
+Algorithms Combin., Vol.~9,
+Springer, Berlin, 1990, 215--234.
+
+\bibitem{L}
+L.~Lov\'asz,
+\newblock Problem 5,
+\newblock \emph{Period. Math. Hungar.} \textbf{4} (1974), 82.
+
+\bibitem{S}
+D.~P. Sanders,
+\newblock On circuits through five edges,
+\newblock \emph{Discrete Math.} \textbf{159} (1996), 199--215.
+
+\bibitem{TW}
+R.~Thomas and P.~Wollan,
+\newblock An improved linear edge bound for graph linkages,
+\newblock \emph{European J. Combin.} \textbf{26} (2005), 309--324.
+
+\bibitem{T}
+C.~Thomassen,
+\newblock Note on circuits containing specified edges,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{22} (1977), 279--280.
+
+\bibitem{Wah}
+M.~Wahlstr\"om,
+\newblock Abusing the Tutte matrix: an algebraic instance compression for
+the $K$-set-cycle problem,
+\newblock in \emph{30th International Symposium on Theoretical Aspects of
+Computer Science (STACS 2013)},
+LIPIcs, Vol.~20,
+Schloss Dagstuhl, 2013, 341--352.
+
+\bibitem{West1996}
+D.~B. West,
+\newblock \emph{Introduction to Graph Theory},
+\newblock Prentice Hall, Upper Saddle River, NJ, 1996.
+
+\bibitem{W73}
+D.~R. Woodall,
+\newblock The binding number of a graph and its Anderson number,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{15} (1973), 225--255.
+
+\bibitem{W77}
+D.~R. Woodall,
+\newblock Circuits containing specified edges,
+\newblock \emph{J. Combin. Theory Ser. B} \textbf{22} (1977), 274--278.
+
+\bibitem{Z}
+Z.-B.~Zhang, Y.~Li, and D.~Lou,
+\newblock $M$-alternating Hamilton paths and $M$-alternating Hamilton
+cycles,
+\newblock \emph{Discrete Math.} \textbf{309} (2009), 3385--3392.
+
+\end{thebibliography}
+}
+
+\end{document}
+
+
+100%

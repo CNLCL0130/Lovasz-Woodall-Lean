@@ -1,0 +1,55 @@
+原稿与 Lean 证明的对应
+
+对应原稿为 manuscript/paper.tex。主入口为 LovaszWoodall/Paper.lean。
+完整检查命令为 python scripts/verify.py。
+
+## 公开结论
+
+| 原稿 | Lean 声明 |
+| --- | --- |
+| Theorem 1.2，k ≥ 1 | LW.Paper.kawarabayashi |
+| Theorem 1.3，k ≥ 3 且有好圈至少使用一半匹配边 | LW.Paper.main |
+| Corollary 1.4 及 Conjecture 1.1，k ≥ 1 | LW.Paper.lovasz_woodall |
+
+顶点用 Fin n 编号。Graph 是对称无环的邻接关系。每条匹配边任选一个方向存储，Same 允许两种方向。IsMatching 要求端点两两不交。Path 从单点路出发，将顶点不交的两条路用一条边连接。Cycle 用首尾相邻、至少含三个顶点的路闭合。KConnected 要求 n > k，且删去少于 k 个顶点后其余任意两点可由避开删除集的路相连。Minus 仅删去匹配边，保留全部顶点。具体定义在 LovaszWoodall.lean 中。
+
+## 五项输入
+
+| 接口 | 对应无附加参数的证明 | 文件 |
+| --- | --- | --- |
+| RemainingReduction | LW.remaining_verified | ReductionClosed.lean |
+| Structure45 | LW.structure_verified | StructureClosed.lean |
+| ShortComparison46 | LW.short_verified | ShortClosed.lean |
+| EndpointBalance | LW.endpoint_verified | StructureClosed.lean |
+| Kawarabayashi | LW.kawarabayashi_verified | ReductionClosed.lean |
+
+工程保留了早期带参数的中间定理，例如 main_partial。它们便于分开证明各步。最终 main_verified 与 result_verified 的类型分别就是 Thm13 与 LovaszWoodall，调用者无需提供五项输入。内部接口 Kawarabayashi 只要求 k ≥ 3，Paper.kawarabayashi 覆盖原文的全部 k ≥ 1。
+
+## 证明路线
+
+1. FirstCycle.lean 从连通性出发，得到至少含一条匹配边的好圈，再最大化使用的匹配边数 q。
+2. 在边极大反例中，设遗漏 p 条边。Stage.lean 到 Arc44.lean 证明 p ≥ 2 导致矛盾。这里仅要求 q ≥ 1。ReductionClosed.lean 的 positive_reduction 因而给出 q + 1 = k。
+3. 由此得到原稿需要的 RemainingReduction，再用单条遗漏边的结构、比较、交换和拼接证明 main_verified。
+4. 对任意极大反例，第一、二步已经推出 q = k − 1，故 k ≥ 3 时满足一半下界。结合小参数情形得到 direct_verified。这条证明链没有调用 Kawarabayashi 定理。
+5. 一个包含整个匹配的圈直接满足一圈或两圈结论的第一个分支。由 direct_verified 得到 kawarabayashi_verified，再将它代回原来的推论接口得到 result_verified。直接证明在逻辑上先于这个代回步骤。
+
+形式化采用了等价重组和加强后的引理。它验证上述数学结论及其所需的证明链，不逐句认证 TeX 的文字表述，也不复现 Kawarabayashi 原论文的独立证明。
+
+## 论文与源文件对照
+
+| 证明内容 | 主要文件 |
+| --- | --- |
+| 饱和性与扇 | FanMap、FanArms、FanTrim、Saturate |
+| 交错路提升、换圈 | Alternating、Lift、Channels、Contact、Reroute |
+| 广义 Hopping 两个结论 | ExtraHop、ExtraSecond，入口为 LW.HopOne.Arena.separation 和 LW.HopOne.Arena.second |
+| 割、边界计数和调整 | Division、ExtraClosure、Live、Pieces、NoExtra、Adjust |
+| Lemma 4.1 | Bad 中的 multipartite |
+| Observation 4.2 | Pick、Opposite，单条遗漏边的对应论证见 Run46 |
+| Lemma 4.3 | Fixed、Ports、Singleton、Mates、Bipartite、Duel、Mixed |
+| Lemma 4.4 | Territory、Face44、Arc44、Gain、ReductionClosed |
+| Lemma 4.5 | Core、Wings、Area、BlockCuts、Rows、Marks45、Charges、Bridge45、StructureClosed |
+| Lemma 4.6 | Cut46 至 ShortClosed，入口为 LW.Block.Scene.no_shared |
+| Corollary 4.7 | V4、ShortClosed 中的 bridge_verified |
+| Lemmas 4.8 和 4.9 | Switch 中的 switch48、local49，及 Assembly、Normalize、FinalSplice 中的应用 |
+| 最终拼接 | Completion、LovaszWoodall、ReductionClosed |
+

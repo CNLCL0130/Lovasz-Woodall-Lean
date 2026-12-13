@@ -1,0 +1,292 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+info: lovasz-woodall-lean: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/103] Built LovaszWoodall.LovaszWoodall
+info: ././././LovaszWoodall/LovaszWoodall.lean:633:0: LW.conditional_result (two : TwoEdgeCase) (kawa : Kawarabayashi) (reduce : ReduceToOne) (profile : BridgeProfile)
+  (exchange : Exchange) : LovaszWoodall
+info: ././././LovaszWoodall/LovaszWoodall.lean:634:0: 'LW.two_to_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:635:0: 'LW.one_case' depends on axioms: [propext, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:636:0: 'LW.splice' depends on axioms: [propext, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:637:0: 'LW.link_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:638:0: 'LW.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:639:0: 'LW.choose_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:640:0: 'LW.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/LovaszWoodall.lean:641:0: 'LW.conditional_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3/103] Built LovaszWoodall.Hopping
+✔ [4/103] Built LovaszWoodall.Segments
+✔ [5/103] Built LovaszWoodall.Switch
+ℹ [6/103] Built LovaszWoodall.Assembly
+info: ././././LovaszWoodall/Assembly.lean:197:0: LW.conditional_v2 (two : TwoEdgeCase) (kawa : Kawarabayashi) (remaining : RemainingReduction) (segments : Structure45)
+  (comparison : Comparison46) (arcs : ArcConstruction) : LovaszWoodall
+info: ././././LovaszWoodall/Assembly.lean:198:0: 'LW.Hop.hopping_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Assembly.lean:199:0: 'LW.derive_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Assembly.lean:200:0: 'LW.switch48' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Assembly.lean:201:0: 'LW.local49' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Assembly.lean:202:0: 'LW.make_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Assembly.lean:203:0: 'LW.conditional_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7/103] Built LovaszWoodall.TwoEdges
+✔ [8/103] Built LovaszWoodall.HopV4
+ℹ [9/103] Built LovaszWoodall.Exclusion
+info: ././././LovaszWoodall/Exclusion.lean:70:0: 'LW.hop45' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/103] Built LovaszWoodall.Arms
+info: ././././LovaszWoodall/Arms.lean:122:0: 'LW.buildThroughBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/103] Built LovaszWoodall.V4
+info: ././././LovaszWoodall/V4.lean:124:0: LW.conditional_v4 (kawa : Kawarabayashi) (red : RemainingReduction) (s : Structure45) (comp : ShortComparison46)
+  (arcs : ArcConstruction) : LovaszWoodall
+info: ././././LovaszWoodall/V4.lean:125:0: 'LW.two_case_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:126:0: 'LW.path_through_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:127:0: 'LW.small_v4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:128:0: 'LW.Hop.hopping_v4_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:129:0: 'LW.clique45' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:130:0: 'LW.fixed_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:131:0: 'LW.bridge_v4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:132:0: 'LW.thm13_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/V4.lean:133:0: 'LW.conditional_v4' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [12/103] Built LovaszWoodall.OpenPath
+✔ [13/103] Built LovaszWoodall.Extract
+✔ [14/103] Built LovaszWoodall.Transport
+✔ [15/103] Built LovaszWoodall.Direction
+✔ [16/103] Built LovaszWoodall.Runs
+✔ [17/103] Built LovaszWoodall.Orientation
+✔ [18/103] Built LovaszWoodall.Complement
+✔ [19/103] Built LovaszWoodall.JoinCycles
+✔ [20/103] Built LovaszWoodall.TwoCuts
+✔ [21/103] Built LovaszWoodall.Closing
+✔ [22/103] Built LovaszWoodall.Normalize
+✔ [23/103] Built LovaszWoodall.FinalSplice
+✔ [24/103] Built LovaszWoodall.Boundary
+✔ [25/103] Built LovaszWoodall.Select
+✔ [26/103] Built LovaszWoodall.Balance
+ℹ [27/103] Built LovaszWoodall.Completion
+info: ././././LovaszWoodall/Completion.lean:108:0: LW.result_partial (kawa : Kawarabayashi) (red : RemainingReduction) (s : Structure45) (comp : ShortComparison46)
+  (ends : EndpointBalance) : LovaszWoodall
+info: ././././LovaszWoodall/Completion.lean:109:0: 'LW.result_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [28/103] Built LovaszWoodall.Frontiers
+✔ [29/103] Built LovaszWoodall.Adjust
+✔ [30/103] Built LovaszWoodall.FanMap
+✔ [31/103] Built LovaszWoodall.FanArms
+✔ [32/103] Built LovaszWoodall.FanTrim
+✔ [33/103] Built LovaszWoodall.Saturate
+✔ [34/103] Built LovaszWoodall.Gain
+✔ [35/103] Built LovaszWoodall.Retained
+✔ [36/103] Built LovaszWoodall.Borders
+✔ [37/103] Built LovaszWoodall.Integration
+✔ [38/103] Built LovaszWoodall.OrderedCover
+✔ [39/103] Built LovaszWoodall.Bands
+✔ [40/103] Built LovaszWoodall.HopCut
+✔ [41/103] Built LovaszWoodall.HopLayers
+✔ [42/103] Built LovaszWoodall.HopDescent
+✔ [43/103] Built LovaszWoodall.HopSingle
+✔ [44/103] Built LovaszWoodall.Core
+✔ [45/103] Built LovaszWoodall.Wings
+✔ [46/103] Built LovaszWoodall.Area
+✔ [47/103] Built LovaszWoodall.BlockCuts
+✔ [48/103] Built LovaszWoodall.Rows
+✔ [49/103] Built LovaszWoodall.Marks45
+✔ [50/103] Built LovaszWoodall.Charges
+ℹ [51/103] Built LovaszWoodall.Bridge45
+info: ././././LovaszWoodall/Bridge45.lean:206:0: 'LW.border_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/Bridge45.lean:207:0: 'LW.result_after_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [52/103] Built LovaszWoodall.StructureClosed
+info: ././././LovaszWoodall/StructureClosed.lean:157:0: 'LW.endpoint_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/StructureClosed.lean:158:0: 'LW.structure_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/StructureClosed.lean:159:0: 'LW.result_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [53/103] Built LovaszWoodall.Cut46
+✔ [54/103] Built LovaszWoodall.Swap46
+✔ [55/103] Built LovaszWoodall.Minimal46
+✔ [56/103] Built LovaszWoodall.Common46
+✔ [57/103] Built LovaszWoodall.Reserve46
+✔ [58/103] Built LovaszWoodall.Capacity46
+⚠ [59/103] Built LovaszWoodall.Joint46
+warning: ././././LovaszWoodall/Joint46.lean:83:6: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ././././LovaszWoodall/Joint46.lean:146:0: 'LW.Block.Scene.Swap.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [60/103] Built LovaszWoodall.Run46
+info: ././././LovaszWoodall/Run46.lean:178:0: 'LW.Block.Scene.no_shared_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [61/103] Built LovaszWoodall.Middle46
+✔ [62/103] Built LovaszWoodall.Rigid46
+✔ [63/103] Built LovaszWoodall.Terminals46
+ℹ [64/103] Built LovaszWoodall.ShortClosed
+info: ././././LovaszWoodall/ShortClosed.lean:113:0: 'LW.short_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/ShortClosed.lean:114:0: 'LW.result_after_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [65/103] Built LovaszWoodall.Extra
+✔ [66/103] Built LovaszWoodall.ExtraCut
+✔ [67/103] Built LovaszWoodall.ExtraJoin
+ℹ [68/103] Built LovaszWoodall.ExtraHop
+info: ././././LovaszWoodall/ExtraHop.lean:121:0: 'LW.HopOne.Arena.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [69/103] Built LovaszWoodall.ExtraSecond
+info: ././././LovaszWoodall/ExtraSecond.lean:124:0: 'LW.HopOne.Arena.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [70/103] Built LovaszWoodall.Alternating
+✔ [71/103] Built LovaszWoodall.TrimGood
+⚠ [72/103] Built LovaszWoodall.Net
+warning: ././././LovaszWoodall/Net.lean:103:34: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [73/103] Built LovaszWoodall.Lift
+✔ [74/103] Built LovaszWoodall.Channels
+✔ [75/103] Built LovaszWoodall.Counts
+✔ [76/103] Built LovaszWoodall.FirstPair
+ℹ [77/103] Built LovaszWoodall.FirstCycle
+info: ././././LovaszWoodall/FirstCycle.lean:74:0: 'LW.Multi.first_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [78/103] Built LovaszWoodall.Stage
+✔ [79/103] Built LovaszWoodall.Contact
+✔ [80/103] Built LovaszWoodall.Reroute
+✔ [81/103] Built LovaszWoodall.Division
+⚠ [82/103] Built LovaszWoodall.ExtraClosure
+warning: ././././LovaszWoodall/ExtraClosure.lean:70:0: automatically included section variable(s) unused in theorem 'LW.Multi.Context.Division.inside_iff':
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [83/103] Built LovaszWoodall.Live
+✔ [84/103] Built LovaszWoodall.Tally
+✔ [85/103] Built LovaszWoodall.Pieces
+✔ [86/103] Built LovaszWoodall.NoExtra
+ℹ [87/103] Built LovaszWoodall.Bad
+info: ././././LovaszWoodall/Bad.lean:104:0: 'LW.Multi.Context.multipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [88/103] Built LovaszWoodall.Fixed
+warning: ././././LovaszWoodall/Fixed.lean:58:0: automatically included section variable(s) unused in theorem 'LW.Multi.Context.Division.allZ':
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [89/103] Built LovaszWoodall.Ports
+warning: ././././LovaszWoodall/Ports.lean:92:0: automatically included section variable(s) unused in theorem 'LW.Multi.Context.Fixed.max_part':
+  t
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit t in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [90/103] Built LovaszWoodall.Singleton
+✔ [91/103] Built LovaszWoodall.Mates
+✔ [92/103] Built LovaszWoodall.Bipartite
+⚠ [93/103] Built LovaszWoodall.Duel
+warning: ././././LovaszWoodall/Duel.lean:17:21: unused variable `t`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [94/103] Built LovaszWoodall.Pick
+✔ [95/103] Built LovaszWoodall.Opposite
+✔ [96/103] Built LovaszWoodall.Mixed
+✔ [97/103] Built LovaszWoodall.Territory
+✔ [98/103] Built LovaszWoodall.Face44
+✔ [99/103] Built LovaszWoodall.Arc44
+ℹ [100/103] Built LovaszWoodall.ReductionClosed
+info: ././././LovaszWoodall/ReductionClosed.lean:59:0: 'LW.remaining_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/ReductionClosed.lean:60:0: 'LW.main_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/ReductionClosed.lean:61:0: 'LW.direct_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/ReductionClosed.lean:62:0: 'LW.kawarabayashi_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LovaszWoodall/ReductionClosed.lean:63:0: 'LW.result_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [101/103] Built LovaszWoodall.Paper
+✔ [102/103] Built LovaszWoodall
+Build completed successfully.
+structure LW.Hyp {n : Nat} (G : Graph n) (M : Matching n) : Prop
+number of parameters: 3
+fields:
+  LW.Hyp.pos : 1 ≤ List.length M
+  LW.Hyp.conn : KConnected G (List.length M)
+  LW.Hyp.mat : IsMatching G M
+  LW.Hyp.parity : List.length M % 2 = 0 ∨ Connected (Minus G M)
+constructor:
+  LW.Hyp.mk {n : Nat} {G : Graph n} {M : Matching n} (pos : 1 ≤ List.length M) (conn : KConnected G (List.length M))
+    (mat : IsMatching G M) (parity : List.length M % 2 = 0 ∨ Connected (Minus G M)) : Hyp G M
+def LW.Thm13 : Prop :=
+∀ {n : Nat} {G : Graph n} {M : Matching n}, Hyp G M → 3 ≤ List.length M → Half G M → Goal G M
+def LW.LovaszWoodall : Prop :=
+∀ {n : Nat} {G : Graph n} {M : Matching n}, Hyp G M → Goal G M
+@Paper.main : ∀ {n k : Nat} {G : Graph n} {M : Matching n},
+  3 ≤ k →
+    KConnected G k →
+      IsMatching G M →
+        List.length M = k →
+          (∃ C, Cycle G.adj C ∧ Good M C ∧ k ≤ 2 * score C M) →
+            k % 2 = 0 ∨ Connected (Minus G M) → ∃ C, Cycle G.adj C ∧ ∀ (f : Edge n), f ∈ M → C.e f
+@Paper.lovasz_woodall : ∀ {n k : Nat} {G : Graph n} {M : Matching n},
+  1 ≤ k →
+    KConnected G k →
+      IsMatching G M →
+        List.length M = k → k % 2 = 0 ∨ Connected (Minus G M) → ∃ C, Cycle G.adj C ∧ ∀ (f : Edge n), f ∈ M → C.e f
+@Paper.kawarabayashi : ∀ {n k : Nat} {G : Graph n} {M : Matching n},
+  1 ≤ k →
+    KConnected G k →
+      IsMatching G M →
+        List.length M = k →
+          k % 2 = 0 ∨ Connected (Minus G M) →
+            (∃ C, Cycle G.adj C ∧ ∀ (f : Edge n), f ∈ M → C.e f) ∨
+              ∃ C D, Cycle G.adj C ∧ Cycle G.adj D ∧ Apart C.v D.v ∧ ∀ (f : Edge n), f ∈ M → C.e f ∨ D.e f
+@HopOne.Arena.separation : ∀ {n : Nat} {H : HopOne.Arena n} {A B : Region n},
+  ¬H.Found A B → (∀ (i : V n), A i → H.C.v i) → H.sep A B → H.sep (H.finalSet A) (H.finalSet B)
+@HopOne.Arena.second : ∀ {n : Nat} {H : HopOne.Arena n} {b x z : V n} {A B : Region n},
+  ¬H.Found A B →
+    (∀ (i : V n), A i → H.C.v i) →
+      H.sep A B →
+        H.pair x z →
+          ¬H.finalSet A z →
+            ¬H.finalSet B z →
+              ∀ (w : V n),
+                w ≠ x →
+                  w ≠ z →
+                    H.Jump z w →
+                      H.unit w b → b ≠ w → ¬(H.finalSet A x ∧ H.finalSet B b ∨ H.finalSet B x ∧ H.finalSet A b)
+@positive_reduction : ∀ {n : Nat} {G : Graph n} {M : Matching n} {C : Trace n},
+  Hyp G M →
+    3 ≤ List.length M →
+      Maximal G M →
+        Cycle G.adj C →
+          Good M C →
+            (∃ e, e ∈ M ∧ C.e e) →
+              (∀ (D : Trace n), Cycle G.adj D → Good M D → score D M ≤ score C M) → score C M + 1 = List.length M
+@switch48 : ∀ {n : Nat} {G : Graph n} {M : Matching n} {f : Edge n} {u : Choice G M},
+  Hyp G M →
+    Shortest u →
+      ∀ (r : Cut u f),
+        r.s = r.x ∧
+          r.t = r.y ∧
+            G.adj u.edge.fst f.fst ∧
+              G.adj u.edge.snd f.snd ∧
+                G.adj u.edge.fst r.x ∧
+                  G.adj u.edge.snd r.y ∧
+                    r.newCycle.size = u.cyc.size ∧
+                      ∀ (D : Trace n),
+                        Cycle G.adj D → Good M D → score D M + 1 = List.length M → r.newCycle.size ≤ D.size
+'LW.main_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LW.direct_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LW.result_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LW.small_v4 [propext, Quot.sound, Classical.choice]
+PASS LW.Fan.saturation [Classical.choice, propext, Quot.sound]
+PASS LW.HopOne.Arena.separation [propext, Quot.sound, Classical.choice]
+PASS LW.HopOne.Arena.second [propext, Quot.sound, Classical.choice]
+PASS LW.Multi.Net.lift_channels [Classical.choice, propext, Quot.sound]
+PASS LW.Multi.first_best [Classical.choice, propext, Quot.sound]
+PASS LW.Multi.Context.multipartite [Classical.choice, propext, Quot.sound]
+PASS LW.Multi.Context.Fixed.bipartite [Classical.choice, propext, Quot.sound]
+PASS LW.Multi.Context.Picture.opposite [Classical.choice, propext, Quot.sound]
+PASS LW.Multi.Context.Duel.layout [Classical.choice, propext, Quot.sound]
+PASS LW.positive_reduction [Classical.choice, propext, Quot.sound]
+PASS LW.remaining_verified [Classical.choice, propext, Quot.sound]
+PASS LW.structure_verified [Classical.choice, propext, Quot.sound]
+PASS LW.short_verified [Classical.choice, propext, Quot.sound]
+PASS LW.endpoint_verified [Classical.choice, propext, Quot.sound]
+PASS LW.bridge_verified [Classical.choice, propext, Quot.sound]
+PASS LW.switch48 [Classical.choice, propext, Quot.sound]
+PASS LW.local49 [Classical.choice, propext, Quot.sound]
+PASS LW.main_verified [Classical.choice, propext, Quot.sound]
+PASS LW.maximal_half [Classical.choice, propext, Quot.sound]
+PASS LW.direct_verified [Classical.choice, propext, Quot.sound]
+PASS LW.kawarabayashi_verified [Classical.choice, propext, Quot.sound]
+PASS LW.result_verified [Classical.choice, propext, Quot.sound]
+PASS LW.Paper.main [Classical.choice, propext, Quot.sound]
+PASS LW.Paper.kawarabayashi [Classical.choice, propext, Quot.sound]
+PASS LW.Paper.lovasz_woodall [Classical.choice, propext, Quot.sound]
+All exact types and axiom checks passed.
+Module LovaszWoodall, safe declarations beyond Std 4971, theorem declarations 3039, new safe axioms 0
+Unsafe or partial declarations excluded by Lean replay 2589
+Replayed 153 modules
+Replayed LW.remaining_verified
+Replayed LW.structure_verified
+Replayed LW.short_verified
+Replayed LW.endpoint_verified
+Replayed LW.kawarabayashi_verified
+Replayed LW.main_verified
+Replayed LW.direct_verified
+Replayed LW.result_verified
+Replayed LW.Paper.main
+Replayed LW.Paper.kawarabayashi
+Replayed LW.Paper.lovasz_woodall
+Lean kernel replay passed.

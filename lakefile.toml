@@ -1,0 +1,6 @@
+name = "lovasz-woodall-lean"
+version = "1.0.0"
+defaultTargets = ["LovaszWoodall"]
+
+[[lean_lib]]
+name = "LovaszWoodall"
